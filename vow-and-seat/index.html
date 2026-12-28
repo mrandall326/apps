@@ -177,7 +177,7 @@ function move(i,t){
 }
 function render(){
  let s=state,n=s.groups.flat().length,left=count(s,-1);
- hero((s.sample?'EXAMPLE · ':'')+'Wedding seating planner',s.name,(n-left)+' of '+n+' guests seated · '+s.cap.length+' tables · '+s.cap.reduce((a,b)=>a+b,0)+' seats');
+ hero((s.sample?'EXAMPLE · ':'')+'Wedding seating planner',s.name,(n-left)+' of '+n+' guests seated · '+s.cap.length+(s.cap.length===1?' table · ':' tables · ')+s.cap.reduce((a,b)=>a+b,0)+' seats');
  $('msg').className='note screen';$('msg').textContent=note;if(note&&fixFor===note&&fixes.length){let box=document.createElement('div');box.className='row fixes';box.innerHTML=fixes.map(([l,c])=>'<button onclick="'+c+'">'+e(l)+'</button>').join('');$('msg').append(box)}
  function member(g,i){return '<div class=line><div class=grow>'+e(g.join(' · '))+'</div>'+(s.lock[s.at[i]]?'':'<select aria-label="Move party '+(i+1)+'" onchange="move('+i+',+this.value)">'+[-1,...s.cap.keys()].map(t=>'<option value="'+t+'" '+(s.at[i]===t?'selected':'')+(s.lock[t]?' disabled':'')+'>'+(t<0?'Waiting':e(label(s,t)))+'</option>').join('')+'</select><button onclick="party('+i+')">Edit</button>')+'</div>'}
  let waiting=s.groups.map((g,i)=>s.at[i]<0?member(g,i):'').join('');

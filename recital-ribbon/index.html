@@ -155,7 +155,7 @@ function render(){
  let quick=list.filter(x=>x.quick||x.warning||x.unknown).length;
  el('badge').textContent=(p.sample?'Example · ':'')+'Dance recital organizer   /   Revision '+p.rev+(dirty?' · Unsaved':'');
  el('title').textContent=p.name;
- el('stats').textContent=new Set(list.map(x=>x.who)).size+' dancers   ·   '+new Set(list.map(x=>key([x.s,x.n]))).size+' routines   ·   '+list.length+' tags  ';
+ {let pl=(n,w)=>n+' '+w+(n===1?'':'s'),dn=new Set(list.map(x=>x.who)).size,rn=new Set(list.map(x=>key([x.s,x.n]))).size;el('stats').textContent=pl(dn,'dancer')+'   ·   '+pl(rn,'routine')+'   ·   '+pl(list.length,'tag')+'  '}
  el('alerts').textContent=quick+(quick===1?' change':' changes')+' to review';
  el('tabs').innerHTML=views.map((v,i)=>'<button aria-pressed="'+(tab===i)+'" class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('');
  el('heading').textContent=views[tab];
@@ -164,7 +164,7 @@ function render(){
  el('changed').disabled=!p.base.length;
  let only=tab===0&&el('changed').checked,base=new Map(p.base),now=new Map(snapshots()),old=p.base.filter(([id,html])=>now.get(id)!==html);
  el('notice').textContent='';
- if(only&&old.length){let det=document.createElement('details');det.innerHTML='<summary>Discard '+old.length+' previous tags across all shows</summary>'+old.map(x=>esc(x[2])).join('<br>');el('notice').append(det)}
+ if(only&&old.length){let det=document.createElement('details');det.innerHTML='<summary>Discard '+old.length+(old.length===1?' previous tag':' previous tags')+' across all shows</summary>'+old.map(x=>esc(x[2])).join('<br>');el('notice').append(det)}
  list=list.filter(x=>(x.d+' '+x.id).toLowerCase().includes(query)&&(!only||base.get(x.uid)!==now.get(x.uid)));
  let output=[];
  if(tab===2){

@@ -126,7 +126,7 @@ function history(s){
 function timeline(s){return s.tasks.map((t,i)=>({...t,i,done:t.log[s.day]})).sort((a,b)=>a.time.localeCompare(b.time))}
 function render(){
  let s=state,list=timeline(s),done=list.filter(t=>t.done).length;
- hero((s.sample?'EXAMPLE · ':'')+'Pet sitter planner',s.name,s.day+' · '+s.pets.length+' pets · '+done+' of '+list.length+' tasks complete');
+ hero((s.sample?'EXAMPLE · ':'')+'Pet sitter planner',s.name,s.day+' · '+s.pets.length+(s.pets.length===1?' pet · ':' pets · ')+done+' of '+list.length+' tasks complete');
  $('view').innerHTML=(book.homes.length>1?'<div class="row screen"><label class=grow>Household<select onchange="switchHome(+this.value)">'+book.homes.map((h,i)=>'<option value="'+i+'" '+(i===book.cur?'selected':'')+'>'+e(h.name)+'</option>').join('')+'</select></label></div>':'')+tabs(['Daily care','Pet profiles','History'])+
  '<div class=note><b>Owner</b> '+e(s.contact||'Missing contact')+'　 <b>Vet</b> '+e(s.vet||'Missing contact')+' <button onclick="home()">Edit details</button>'+(book.homes.length>1?' <button onclick="saveOne()">Save this household</button>':'')+'<div class=notes>'+e(s.notes)+'</div></div>'+
  (page===2?'<section><h2>Recorded completions</h2>'+(history(s).map(r=>'<div class=line>'+r.map(e).join(' · ')+'</div>').join('')||'No completed tasks yet.')+'</section>':page===1?'<div class=row><h2>Pet profiles</h2><button class=primary onclick="pet()">+ Pet</button></div><div class=grid>'+s.pets.map((p,i)=>'<article>'+face(p)+'<h3>'+e(p.name)+'</h3>'+e(p.desc)+'<p class=notes>'+e(p.notes)+'</p><button onclick="pet('+i+')">Edit profile</button></article>').join('')+'</div>':
