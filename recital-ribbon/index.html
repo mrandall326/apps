@@ -140,7 +140,7 @@ function keep(){try{let cur=stored();if(cur&&typeof cur==='object'&&(cur.rev||0)
 function restore(){let d=stored();if(!d||typeof d!=='object')return false;rev=d.rev||0;if(d.project)try{validate(d.project);project=d.project;dirty=d.dirty===true;kept=true;return true}catch{}return false}
 function synced(value){let d;try{d=JSON.parse(value)}catch{return}if(!d||typeof d!=='object'||!d.project)return;try{validate(d.project)}catch{return}if(el('editor').open)el('editor').close();project=d.project;dirty=d.dirty===true;rev=d.rev||0;clash=false;kept=true;refresh();el('notice').textContent='Updated with changes made in another tab.'}
 window.addEventListener?.('storage',ev=>{if(ev.key===draftKey&&ev.newValue)synced(ev.newValue)});
-function noticeText(){return clash?'Another tab changed this recital, so this tab’s last change wasn’t kept in the browser. Reload this page to pick up the latest.':kept&&(dirty||!project.sample)?'Your recital is kept in this browser. Use Save file to keep a copy.':''}
+function noticeText(){return clash?'Another tab changed this recital, so this tab’s last change wasn’t kept in the browser. Reload this page to pick up the latest.':kept&&(dirty||!project.sample)?'Your recital is kept in this browser. Use Save project to keep a copy.':''}
 function baseline(){
  if(!confirm('Remember every tag, in every show, as printed? Later, Only revised tags will show just the ones that changed since now.'))return;
  project.base=snapshots();dirty=true;keep();el('changed').checked=false;render();el('notice').textContent=noticeText()
@@ -156,7 +156,7 @@ function render(){
  el('badge').textContent=(p.sample?'Example · ':'')+'Dance recital organizer   /   Revision '+p.rev+(dirty?' · Unsaved':'');
  el('title').textContent=p.name;
  el('stats').textContent=new Set(list.map(x=>x.who)).size+' dancers   ·   '+new Set(list.map(x=>key([x.s,x.n]))).size+' routines   ·   '+list.length+' tags  ';
- el('alerts').textContent=quick+' changes to review';
+ el('alerts').textContent=quick+(quick===1?' change':' changes')+' to review';
  el('tabs').innerHTML=views.map((v,i)=>'<button aria-pressed="'+(tab===i)+'" class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('');
  el('heading').textContent=views[tab];
  el('paper').textContent='@page{size:'+el('size').value+';margin:12mm}';
