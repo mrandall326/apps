@@ -1,0 +1,234 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542b39"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vow &amp; Seat"><style>/* Added only to the hosted, installable versions. */
+#pwa-unlock{border:0;border-radius:18px;padding:26px;max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#1d1d24;background:#fff;box-shadow:0 20px 60px #0004}
+#pwa-unlock::backdrop{background:#542b39}
+#pwa-unlock h2{margin:0 0 8px;font-size:24px}
+#pwa-unlock p{margin:0 0 14px}
+#pwa-unlock label{display:block;font-weight:600;margin-bottom:6px}
+#pwa-unlock input{display:block;width:100%;box-sizing:border-box;font:600 22px/1.2 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid #c9c9d3;border-radius:12px;min-height:52px}
+#pwa-unlock button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#542b39;color:#f6e4df;font:700 18px system-ui,sans-serif;margin-bottom:14px}
+#pwa-unlock .pwa-err{color:#b3261e;min-height:1.5em;margin:8px 0}
+#pwa-unlock .pwa-small{font-size:14px;color:#5b5b66;margin:0}
+@media (pointer:coarse){
+ button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea{min-height:44px}
+ input,select,textarea{font-size:16px!important}
+ input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}
+}
+</style><meta name=viewport content="width=device-width,initial-scale=1"><title>Vow &amp; Seat · Wedding seating planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui;color:var(--ink)}header,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{padding:16px max(4%,(100% - 1100px)/2);background:white;border-bottom:1px solid #0001}strong{font-size:24px;letter-spacing:-1px;margin-right:auto}main,footer{max-width:1140px;margin:25px auto;padding:0 20px}.row,nav{margin:18px 0}nav{border-bottom:1px solid #0002}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #0002;background:white;padding:10px 14px;max-width:100%;border-radius:var(--r)}button,select{cursor:pointer;font-size:14px;font-weight:650}@media(hover:hover){button:hover{filter:brightness(.93)}}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--ink);color:white;border-color:transparent}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0}nav .on{border-color:var(--ink)}.hero{position:relative;overflow:hidden;background:var(--ink);color:white;border-radius:var(--r);padding:28px 32px}.hero svg{position:absolute;right:0;top:0;height:100%;width:34%}.hero>div{position:relative;max-width:73%}h1,h2,h3,p{margin:6px 0}h1{font-size:clamp(30px,4vw,48px);line-height:1.2;letter-spacing:-1.4px}h2{font-size:25px;margin-right:auto}small{display:block;font-size:14px}label{font-size:14px;font-weight:600;display:block;flex:1 1 125px}label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-weight:400;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}article,section{background:white;border:1px solid #0001;border-radius:var(--r);padding:20px;break-inside:avoid;box-shadow:0 3px 8px #00000005}article,.hero,.line,section{overflow-wrap:anywhere}.line{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #0001}.grow{flex:1;min-width:0}.chip{background:var(--light);display:inline-block;padding:5px 11px;font-size:14px;border-radius:20px;font-weight:600}.note{background:var(--light);padding:12px 17px;border-radius:var(--r);margin:16px 0}footer{font-size:14px;justify-content:space-between}dialog{padding:24px;color:inherit;width:min(96vw,650px);border:0;border-radius:var(--r)}dialog::backdrop{background:#14262777}#err{color:#a72c10}form>label{margin:14px 0}textarea{min-height:95px}#msg:empty{display:none}
+@media(max-width:680px){main,footer{padding:0 12px;margin:14px auto}header{padding:12px;gap:6px}strong{width:100%}button,select{padding:10px}header button{flex:1}.hero{padding:20px}.hero svg{opacity:.4;width:43%;right:-25px}.hero>div{max-width:95%}nav{gap:1px}.line{flex-wrap:wrap}.line .grow{min-width:115px}article,section{padding:14px}}
+@media print{header,footer,nav,button,dialog,.screen,#msg,.hero svg{display:none!important}main{padding:0;margin:0}.hero,body,article,section,.chip,.note{color:black!important;background:white!important;box-shadow:none}.hero{padding:0}.hero>div{max-width:100%}h1{font-size:25px}.grid{display:block}article,section{border:1px solid #888;margin:8px 0;padding:10px}.line{break-inside:avoid}section{break-inside:auto}}
+:root{--bg:#fbf7f2;--ink:#542b39;--light:#f6e4df;--r:6px}h1,h2,h3,strong{font-family:Georgia;font-weight:normal}h3{font-size:24px}.hero{background:linear-gradient(105deg,#462234,#854053)}.num{font:26px Georgia;border:1px solid #d7b9a2;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;background:#fff8f1}.seats{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.seats i{background:#eee8e5;border-radius:50%;width:13px;height:13px}.seats i.full{background:#b97367}article{border-top:3px solid #bd8e72}select{padding:8px}.line small{white-space:pre-line}.alpha{margin-top:18px}.hint{margin:-8px 0 14px;font-size:14px;opacity:.8}.fixes{margin:10px 0 0}.fixes button{background:white}.alpha .line{padding:6px 0}@media print{.grid{display:block;columns:2}article{margin:0 0 12px}.line{padding:5px 0}select,.seats,.screen{display:none}.alpha{break-before:page;columns:2}.alpha h3{column-span:all}}
+
+@media print{*{box-shadow:none!important}body{margin:0!important}body>header,footer,dialog,nav,.screen,button{display:none!important}section,article{overflow:visible}article{break-inside:avoid}h1,h2,h3{break-after:avoid}}
+@media screen and (max-width:680px){button,select{min-height:44px}input,select,textarea{font-size:16px!important}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:0 0 auto;white-space:nowrap}dialog{padding:16px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto}h2{font-size:21px}footer{gap:10px}}
+.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:13px 16px;font-size:16px}button.cancel{background:#b42318;color:white;border-color:transparent}
+:focus-visible{outline:3px solid #ca5a14;outline-offset:3px}
+</style>
+<header><strong>❦ Vow &amp; Seat</strong><button onclick="loadFile.click()">Open</button><input hidden type=file id=loadFile accept="application/json,.json"><button onclick="save()">Save file</button><button onclick="window.print()">Print / PDF</button><button class=primary onclick="fresh()">New wedding</button></header>
+<main><div id=top></div><div class=note id=msg role=status></div><div id=view></div></main><footer><span id=status></span><button onclick="example()">Load example</button></footer>
+<dialog id=modal><form id=form><div class=row><h2 id=heading></h2></div><div id=fields></div><p id=err role=alert></p><div class=actions><button type=button class=cancel onclick="modal.close()">Cancel</button><button class=primary id=submitBtn>Save changes</button></div></form></dialog>
+<script>
+'use strict';
+const brand='Vow & Seat', $=id=>document.getElementById(id),e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),json=JSON.stringify,copy=structuredClone;
+let state,page=0,dirty=false;
+function check(ok,msg='Invalid project data'){if(!ok)throw Error(msg)}
+function field(label,name,value='',type='text',attrs='required'){return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>'}
+function area(label,name,value='',attrs=''){return '<label>'+label+'<textarea name="'+name+'" '+attrs+'>'+e(value)+'</textarea></label>'}
+function edit(title,fields,handler,submit='Save changes'){
+ $('heading').textContent=title;$('fields').innerHTML=fields;$('err').textContent='';$('submitBtn').textContent=submit;
+ $('form').onsubmit=async evt=>{evt.preventDefault();let old=copy(state),oldPage=page;$('submitBtn').disabled=true;try{let data=Object.fromEntries(new FormData(evt.target));for(let k in data)if(typeof data[k]==='string')data[k]=data[k].trim();await handler(data);validate(state);$('modal').close();changed()}catch(ex){state=old;page=oldPage;$('err').textContent=ex.message}finally{$('submitBtn').disabled=false}};
+ $('modal').showModal()
+}
+function hero(kicker,title,sub){$('top').innerHTML='<div class=hero><svg viewBox="0 0 350 195" aria-hidden="true" fill="none" stroke="#f4ce95"><g stroke-width="5"><circle cx="146" cy="104" r="63"/><circle cx="218" cy="100" r="63"/></g><path d="M182 45l-19-23 9-9h20l9 9zM163 22h38m-29-9 10 32 10-32" fill="#fff4e0"/><g fill="#e8b4ad" stroke="none"><path id="leaf" d="M52 178Q33 139 72 113Q83 151 52 178M55 177Q90 140 117 173Q92 190 55 177"/><use href="#leaf" transform="rotate(180 178 99)"/></g></svg><div><small>'+e(kicker)+'</small><h1>'+e(title)+'</h1>'+e(sub)+'</div></div>'}
+function tabs(names){return '<nav>'+names.map((v,i)=>'<button aria-pressed="'+(i===page)+'" class="'+(i===page?'on':'')+'" onclick="page='+i+';draw()">'+v+'</button>').join('')+'</nav>'}
+const draftKey='vow-and-seat.v1';let kept=false,rev=0,clash=false;
+function stored(){try{return JSON.parse(localStorage.getItem(draftKey))}catch{return null}}
+function keep(){try{let cur=stored();if(cur&&typeof cur==='object'&&(cur.rev||0)!==rev){clash=true;return}rev++;localStorage.setItem(draftKey,json({state,dirty,rev}));kept=true;clash=false}catch{kept=false}}
+function restore(){let d=stored();if(!d||typeof d!=='object')return false;rev=d.rev||0;if(d.state)try{validate(d.state);state=d.state;page=0;dirty=d.dirty===true;kept=true;draw();return true}catch{}return false}
+function synced(value){let d;try{d=JSON.parse(value)}catch{return}if(!d||typeof d!=='object'||!d.state)return;try{validate(d.state)}catch{return}state=d.state;dirty=d.dirty===true;rev=d.rev||0;clash=false;kept=true;undoAt=null;note='Updated with changes made in another tab.';fixes=[];draw()}
+window.addEventListener?.('storage',ev=>{if(ev.key===draftKey&&ev.newValue)synced(ev.newValue)});
+// Any change other than auto-seat itself ends the chance to undo auto-seat, so Undo never wipes out later edits.
+function changed(seating=false){if(!seating)undoAt=null;dirty=true;keep();draw()}
+function draw(){render();$('status').textContent=clash?'Another tab changed this plan, so this tab’s last change wasn’t kept in the browser. Reload this page to pick up the latest.':(state.sample?'Example data · ':'')+(dirty?'Unsaved · ':'')+(kept&&!state.sample?'Plan kept in this browser. Use Save file to keep a copy.':'Use Save file before closing. Data stays on this device.')}
+function replace(next){validate(next);if(dirty&&!confirm('Discard unsaved changes?'))return false;note='';undoAt=null;state=next;page=0;dirty=false;keep();draw();return true}
+function example(){replace(copy(sample))}
+function save(){let a=document.createElement('a');a.download=(brand+'-'+(state.name||'project').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+new Date().toISOString().slice(0,10))+'.json';a.href=URL.createObjectURL(new Blob([json({brand,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;keep();draw();$("status").textContent="Check Downloads for "+a.download+" before closing. Keep project files private."}
+$('loadFile').onchange=async function(){try{let p=JSON.parse(await this.files[0].text());check(p.brand===brand,'Choose a '+brand+' project file.');replace(p.state)}catch(ex){alert(ex.message)}finally{this.value=''}}
+window.onbeforeunload=ev=>{if(dirty||$('modal').open){ev.preventDefault();ev.returnValue=true}};
+const sample={name:'Isla & Rowan',cap:[5,5,4],groups:['Isla, Rowan','Mae, Sam','Jon, Lulu, Ivy','Rose, Ana','Kit, Alex','Ari','Theo'].map(s=>s.split(', ')),at:[0,0,1,1,2,0,2],lock:[true,false,false],apart:[[1,4]],sample:true};
+function label(s,t){return (s.names&&s.names[t])||'Table '+(t+1)}
+function count(s,t){return s.at.reduce((n,a,i)=>n+(a===t?s.groups[i].length:0),0)}
+function validate(s){
+ check(typeof s.name==='string'&&s.name&&Array.isArray(s.cap)&&s.cap.length>0&&s.cap.length<=100&&s.cap.every(x=>Number.isInteger(x)&&x>0&&x<=100)&&Array.isArray(s.groups)&&s.groups.length<=500&&Array.isArray(s.at)&&Array.isArray(s.apart)&&Array.isArray(s.lock)&&s.groups.every(g=>Array.isArray(g)&&g.length>0&&g.every(x=>typeof x==='string'&&x.trim()))&&s.at.length===s.groups.length&&s.lock.length===s.cap.length&&s.lock.every(x=>typeof x==='boolean')&&(s.names===undefined||Array.isArray(s.names)&&s.names.length<=s.cap.length&&s.names.every(x=>typeof x==='string'&&x.length<=40))&&s.at.every(t=>Number.isInteger(t)&&t>=-1&&t<s.cap.length),'Use 1–100 tables, 1–100 seats each and up to 500 parties.');
+ {let seen=new Set;for(let x of s.groups.flat()){let k=x.trim().toLowerCase();check(!seen.has(k),'Two guests are both called '+x.trim()+'. Add an initial to tell them apart.');seen.add(k)}}s.cap.forEach((c,t)=>check(count(s,t)<=c,label(s,t)+' is over capacity. Increase its size or move a party first.'));
+ for(let [a,b] of s.apart)check(Number.isInteger(a)&&Number.isInteger(b)&&s.groups[a]&&s.groups[b]&&a!==b&&(s.at[a]===-1||s.at[a]!==s.at[b]),'Check separation rules.')
+}
+function blocked(s,i,t){for(let pair of s.apart)if(pair.includes(i)){let j=pair.find(x=>x!==i);if(s.at[j]===t)return j}return -1}
+function solve(s){
+ let old=s.at.slice();s.at=s.at.map(t=>s.lock[t]?t:-1);
+ let room=s.cap.map((x,i)=>x-count(s,i)),todo=s.groups.map((_,i)=>i).filter(i=>s.at[i]<0),visits=0,reason='';
+ let score=todo.map(i=>[i,s.groups[i].length+s.apart.filter(p=>p.includes(i)).length*2]);
+ todo=score.sort((a,b)=>b[1]-a[1]).map(p=>p[0]);
+ let open=s.cap.map((c,t)=>s.lock[t]?0:c),biggest=Math.max(0,...open);
+ if(todo.length&&!biggest){s.at=old;return 'Every table is locked, so auto-seat has nowhere to put the guests who are waiting. Unlock a table first.'}
+ let big=todo.filter(i=>s.groups[i].length>biggest).sort((a,b)=>s.groups[b].length-s.groups[a].length);
+ if(big.length){s.at=old;let i=big[0];return 'No open table seats a party of '+s.groups[i].length+' ('+s.groups[i].join(', ')+'). Your largest open table holds '+biggest+'.'}
+ let missing=todo.reduce((n,i)=>n+s.groups[i].length,0)-room.reduce((n,x,i)=>n+(s.lock[i]?0:x),0);
+ if(missing>0){s.at=old;return 'Need '+missing+' more unlocked seats. Unlock a table, add a table or make tables bigger.'}
+ let order=room.map((_,t)=>t).filter(t=>!s.lock[t]).sort(()=>Math.random()-.5);
+ function search(k){
+ if(k===todo.length)return true;
+ if(++visits>9000)return false;
+ let i=todo[k],size=s.groups[i].length,empty=new Set,why=[];
+ for(let t of order){
+ if(room[t]<size){why.push(label(s,t)+' has '+room[t]+' seats left');continue}
+ let j=blocked(s,i,t);if(j>=0){why.push(label(s,t)+' must stay separate from '+s.groups[j][0]);continue}
+ if(room[t]===s.cap[t]){if(empty.has(room[t]))continue;empty.add(room[t])}
+ s.at[i]=t;room[t]-=size;if(search(k+1))return true;room[t]+=size;s.at[i]=-1;if(visits>9000)return false
+ }
+ if(!reason)reason='One blocked arrangement for '+s.groups[i].join(' & ')+' ('+size+'). '+why.join(' · ')+'. Check locks, capacity or separations.';
+ return false
+ }
+ if(search(0))return '';
+ s.at=old;return visits>9000?'Search limit reached. Try again or lock a partial plan.':'No fit. '+reason
+}
+let note='',fixes=[],fixFor='';
+let undoAt=null;
+function common(s){let n={};for(let c of s.cap)n[c]=(n[c]||0)+1;return +Object.keys(n).sort((a,b)=>n[b]-n[a]||b-a)[0]||8}
+function suggestTables(s){
+ let sizes=s.groups.map((g,i)=>[g.length,i]).filter(([,i])=>!(s.at[i]>=0&&s.lock[s.at[i]])).map(([n])=>n).sort((a,b)=>b-a);
+ let rooms=s.cap.filter((c,t)=>!s.lock[t]),left=[];
+ for(let n of sizes){let r=rooms.findIndex(x=>x>=n);if(r>=0)rooms[r]-=n;else left.push(n)}
+ if(!left.length)return null;
+ let size=Math.min(100,Math.max(common(s),left[0])),bins=[];
+ for(let n of left){let b=bins.findIndex(x=>x>=n);if(b>=0)bins[b]-=n;else bins.push(size-n)}
+ return {size,count:bins.length}
+}
+function bigFixes(s,i){
+ let n=s.groups[i].length,open=s.cap.map((c,t)=>s.lock[t]?0:c),biggest=Math.max(...open),t=open.indexOf(biggest),out=[];
+ if(n<=100&&biggest>0)out.push(['Make '+label(s,t)+' seat '+n,'growTable('+t+','+n+')']);
+ if(n<=100&&s.cap.length<100)out.push(['Add a table for '+n,'addTables('+n+',1)']);
+ if(biggest>0)out.push(['Split this party into groups of up to '+biggest,'splitParty('+i+','+biggest+')']);
+ return out
+}
+function setFixes(list){fixes=list;fixFor=note}
+function suggest(){
+ let s=state,list=[],open=s.cap.map((c,t)=>s.lock[t]?0:c),biggest=Math.max(0,...open);
+ let big=s.groups.map((g,i)=>i).filter(i=>s.at[i]<0&&s.groups[i].length>biggest).sort((a,b)=>s.groups[b].length-s.groups[a].length);
+ if(big.length&&biggest)list=bigFixes(s,big[0]);
+ let plan=suggestTables(s);
+ if(plan&&s.cap.length+plan.count<=100)list.push(['Add '+plan.count+' '+(plan.count===1?'table':'tables')+' of '+plan.size+' seats and seat everyone','addTables('+plan.size+','+plan.count+')']);
+ else if(!plan&&!big.length&&s.cap.length<100&&biggest)list.push(['Add a table of '+common(s)+' seats and try again','addTables('+common(s)+',1)']);
+ setFixes(list)
+}
+function growTable(t,n){if(!(n>0&&n<=100)||!state.cap[t])return;state.cap[t]=n;arrange()}
+function addTables(size,count){if(!(size>0&&size<=100)||!(count>0)||state.cap.length+count>100)return;for(let k=0;k<count;k++){state.cap.push(size);state.lock.push(false);if(state.names)state.names.push('')}arrange()}
+function splitParty(i,size){let g=state.groups[i];if(!g||!(size>0)||g.length<=size)return;let parts=[];for(let k=0;k<g.length;k+=size)parts.push(g.slice(k,k+size));state.groups[i]=parts[0];state.at[i]=-1;let rules=state.apart.filter(p=>p.includes(i));for(let part of parts.slice(1)){state.groups.push(part);state.at.push(-1);let j=state.groups.length-1;for(let [a,b] of rules)state.apart.push([a===i?j:a,b===i?j:b])}undoAt=null;arrange()}
+function clearTable(t){
+ let s=state,used=count(s,t),name=label(s,t),only=s.cap.length===1;
+ if(!used&&only){note='This is the only table, so it can\u2019t be removed.';fixes=[];draw();return}
+ edit(used?'Clear '+name+'?':'Remove '+name+'?',used?'<p>This moves everyone at '+e(name)+' back to Waiting. Their names stay on your guest list.</p>'+(s.lock[t]?'<p>This table is locked, so clearing it also unlocks it.</p>':'')+(only?'':'<label><input type=checkbox name=remove style="width:auto;display:inline"> Also remove '+e(name)+' from the plan</label>'):'<p>'+e(name)+' has no one seated. Removing it takes it out of the plan and renumbers the tables after it.</p><input type=hidden name=remove value=on>',d=>{
+  for(let i=0;i<s.at.length;i++)if(s.at[i]===t)s.at[i]=-1;s.lock[t]=false;
+  if(d.remove){s.cap.splice(t,1);s.lock.splice(t,1);if(s.names)s.names.splice(t,1);s.at=s.at.map(a=>a>t?a-1:a)}
+  undoAt=null;note=d.remove?name+' removed.':name+' cleared. Its guests are back in Waiting.';fixes=[]
+ },used?'Clear table':'Remove table')
+}
+function arrange(){let before=state.at.slice();note=solve(state);undoAt=state.at.join()===before.join()?null:before;
+ if(note)suggest();else{let moved=state.groups.filter((g,i)=>!state.lock[state.at[i]]),guests=moved.reduce((n,g)=>n+g.length,0),tables=new Set(state.at.filter(a=>a>=0&&!state.lock[a])).size,kept=state.lock.filter(Boolean).length;note='Seated '+moved.length+' '+(moved.length===1?'party':'parties')+' ('+guests+' '+(guests===1?'guest':'guests')+') at '+tables+' '+(tables===1?'table':'tables')+'.'+(kept?' '+kept+' locked '+(kept===1?'table':'tables')+' stayed as '+(kept===1?'it was':'they were')+'.':'')+' Every party is sitting together.';fixes=[]}
+ page=0;changed(true)}
+function undoSeat(){if(!undoAt||undoAt.length!==state.at.length)return;let next=copy(state);next.at=undoAt;try{validate(next)}catch(ex){note=ex.message;draw();return}state.at=undoAt;undoAt=null;note='Auto-seat undone.';changed()}
+function fresh(){setup(true)}
+function setup(reset=false){
+ edit(reset?'New wedding':'Wedding and tables',field('Names or event title','name',reset?'':state.name)+field('Seats per table, separated by commas','caps',reset?'8, 8, 8':state.cap.join(', '))+field('Table names (optional), in the same order, separated by commas','tnames',reset?'':(state.names||[]).join(', '),'text','')+(reset?area('One party per line, names separated by commas','list','','required'):'<p>To clear or remove one table, use the button beside its name.</p>'),d=>{
+ let cap=d.caps.split(',').map(x=>x.trim()).filter(Boolean).map(Number),names=(d.tnames||'').split(',').map(x=>x.trim()).slice(0,cap.length);
+ check(cap.length&&cap.every(x=>Number.isInteger(x)&&x>0&&x<=100),'Enter the seats at each table as whole numbers from 1 to 100, separated by commas, like 8, 8, 10.');
+ if(reset){check(!dirty||confirm('Replace the unsaved plan?'),'Save your project first.');state={groups:[],at:[],lock:[],apart:[],cap};add(d.list);page=0}
+ else check(!state.lock.slice(cap.length).some(Boolean)&&state.at.every(t=>t<cap.length),'Empty and unlock removed tables.');
+ state.cap=cap;state.lock=cap.map((_,i)=>state.lock[i]||false);state.name=d.name;if(names.some(Boolean))state.names=cap.map((_,i)=>names[i]||'');else delete state.names;note=''
+ })
+}
+function add(text){let groups=text.split('\n').filter(l=>l.trim()).map(l=>l.split(/[,\t]/).map(x=>x.trim()).filter(Boolean));check(groups.length,'Add at least one party.');for(let g of groups){state.groups.push(g);state.at.push(-1)}}
+function party(i){
+ edit('Edit party',field('Names separated by commas','names',state.groups[i].join(', '))+'<label><input type=checkbox style="width:auto;display:inline" name=remove> Remove party and its rules</label>',d=>{
+ if(d.remove){state.groups.splice(i,1);state.at.splice(i,1);state.apart=state.apart.filter(p=>!p.includes(i)).map(p=>p.map(x=>x>i?x-1:x))}
+ else state.groups[i]=d.names.split(/[,\t]/).map(x=>x.trim()).filter(Boolean);note=''
+ })
+}
+function rule(){
+ let opts=state.groups.map((g,i)=>'<option value="'+i+'">'+(i+1)+' · '+e(g.join(', '))+'</option>').join('');
+ edit('Keep apart','<label>First party<select name=a>'+opts+'</select></label><label>Second party<select name=b>'+opts+'</select></label>',d=>{
+ let a=+d.a,b=+d.b;check(a!==b&&!state.apart.some(p=>p.includes(a)&&p.includes(b)),'Choose two different parties without an existing rule.');
+ if(state.at[a]===state.at[b]&&state.at[a]>=0){check(!state.lock[state.at[a]],'Unlock their table first.');state.at[b]=-1}
+ state.apart.push([a,b]);note=''
+ })
+}
+function move(i,t){
+ let s=state,old=s.at[i];note='';
+ if(t>=0&&blocked(s,i,t)>=0)note='Keep separate from '+s.groups[blocked(s,i,t)].join(', ')+'. Pick another table.';
+ else if(t>=0&&s.groups[i].length>Math.max(...s.cap)){note='No table seats a party of '+s.groups[i].length+'. Your largest table holds '+Math.max(...s.cap)+'.';setFixes(bigFixes(s,i));draw();return}
+ else if(t>=0&&count(s,t)+s.groups[i].length>s.cap[t])note=label(s,t)+' does not have '+s.groups[i].length+' open seats. Move another party first.';
+ else if(!s.lock[old]&&!s.lock[t])s.at[i]=t;
+ changed()
+}
+function render(){
+ let s=state,n=s.groups.flat().length,left=count(s,-1);
+ hero((s.sample?'EXAMPLE · ':'')+'Wedding seating planner',s.name,(n-left)+' of '+n+' guests seated · '+s.cap.length+' tables · '+s.cap.reduce((a,b)=>a+b,0)+' seats');
+ $('msg').className='note screen';$('msg').textContent=note;if(note&&fixFor===note&&fixes.length){let box=document.createElement('div');box.className='row fixes';box.innerHTML=fixes.map(([l,c])=>'<button onclick="'+c+'">'+e(l)+'</button>').join('');$('msg').append(box)}
+ function member(g,i){return '<div class=line><div class=grow>'+e(g.join(' · '))+'</div>'+(s.lock[s.at[i]]?'':'<select aria-label="Move party '+(i+1)+'" onchange="move('+i+',+this.value)">'+[-1,...s.cap.keys()].map(t=>'<option value="'+t+'" '+(s.at[i]===t?'selected':'')+(s.lock[t]?' disabled':'')+'>'+(t<0?'Waiting':e(label(s,t)))+'</option>').join('')+'</select><button onclick="party('+i+')">Edit</button>')+'</div>'}
+ let waiting=s.groups.map((g,i)=>s.at[i]<0?member(g,i):'').join('');
+ $('view').innerHTML='<div class="row screen"><h2>Table plan</h2><button onclick="setup()">Tables</button><button id=add>+ Guests</button><button onclick="rule()" '+(s.groups.length<2?'disabled':'')+'>Keep apart</button><button class=primary onclick="arrange()">Auto-seat everyone</button>'+(undoAt&&undoAt.length===s.at.length?'<button onclick="undoSeat()">Undo auto-seat</button>':'')+'</div><p class="hint screen">Auto-seat everyone fills the tables from your guest list and keeps each party together. Lock a table to keep it exactly as it is, and use Clear to empty a table.</p>'+
+ (s.apart.length?'<div class="note screen">Seat separately '+s.apart.map(([a,b],i)=>'<button onclick="state.apart.splice('+i+',1);note=\'\';changed()">'+e(s.groups[a].join(' & '))+' / '+e(s.groups[b].join(' & '))+' ×</button>').join(' ')+'</div>':'')+
+ (left?'<section><h3>Waiting · '+left+' unseated</h3>'+waiting+'</section><br>':'')+
+ '<div class=grid>'+s.cap.map((c,t)=>{let used=count(s,t);return '<article><div class=line><span class=num>'+(t+1)+'</span><div class=grow><h3>'+e(label(s,t))+'</h3><small>'+used+' / '+c+' guests</small></div><button onclick="clearTable('+t+')" aria-label="'+(used?'Clear ':'Remove ')+e(label(s,t))+'">'+(used?'Clear':'Remove')+'</button><button title="A locked table keeps its guests when you auto-seat" onclick="state.lock['+t+']=!state.lock['+t+'];note=\'\';changed()">'+(s.lock[t]?'Unlock':'Lock')+'</button></div><div class=seats>'+'<i class=full></i>'.repeat(used)+'<i></i>'.repeat(c-used)+'</div>'+s.groups.map((g,i)=>s.at[i]===t?member(g,i):'').join('')+'</article>'}).join('')+'</div>'+(n?'<section class=alpha><h3>Guests A–Z</h3>'+s.groups.flatMap((g,i)=>g.map(x=>[x,i])).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base'})).map(([x,i])=>'<div class=line><span class=grow>'+e(x)+'</span>'+e(s.at[i]<0?'Not seated yet':label(s,s.at[i]))+'</div>').join('')+'</section>':'')+'<p class=screen>Each line is one party, and a party always sits together. Use distinct guest names. Move a party to Waiting to make room for a swap. Separation rules stay off the printed chart.</p>';
+ $('add').onclick=()=>edit('Add guests',area('One party per line, names separated by commas','list','','required'),d=>{add(d.list);note=''})
+}
+
+restore()||example()
+</script></html>
+<script>// Added only to the hosted, installable versions. The offline downloads don't include it.
+;(()=>{
+const APP={"slug": "vow-and-seat", "title": "Vow &amp; Seat", "salt": "vow-and-seat:885ce673de4ec1a4", "hash": "b47b9caa8ea102f993567aec7a8d91942d2914123493ad9cced64d360aefe5c8"},KEY=APP.slug+'.unlocked'
+// SHA-256 written out so the check also works where crypto.subtle isn't available.
+function sha256(text){
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]
+ const bytes=[...new TextEncoder().encode(text)],bits=bytes.length*8
+ bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0)
+ for(let i=7;i>=0;i--)bytes.push(i>3?0:(bits>>>(i*8))&255)
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
+ const r=(x,n)=>(x>>>n)|(x<<(32-n))
+ for(let o=0;o<bytes.length;o+=64){
+  const w=new Array(64)
+  for(let i=0;i<16;i++)w[i]=(bytes[o+i*4]<<24)|(bytes[o+i*4+1]<<16)|(bytes[o+i*4+2]<<8)|bytes[o+i*4+3]
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let [a,b,c,d,e,f,g,k]=h
+  for(let i=0;i<64;i++){const t1=(k+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;k=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+  h=h.map((v,i)=>(v+[a,b,c,d,e,f,g,k][i])|0)
+ }
+ return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')
+}
+const norm=code=>String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')
+const matches=code=>sha256(APP.salt+norm(code))===APP.hash
+const unlocked=()=>{try{return localStorage.getItem(KEY)===APP.hash}catch{return false}}
+function gate(){
+ const d=document.createElement('dialog');d.id='pwa-unlock'
+ d.innerHTML='<form novalidate><h2>'+APP.title+'</h2><p>Enter the unlock code from your Quick-Start guide. You only need to do this once on this device.</p><label for=pwa-code>Unlock code</label><input id=pwa-code autocomplete=off autocapitalize=characters spellcheck=false inputmode=text placeholder="ABCD-1234"><p class=pwa-err role=alert></p><button>Unlock</button><p class=pwa-small>The code is in the Quick-Start PDF that came with your Etsy download.</p></form>'
+ document.body.append(d)
+ d.addEventListener('cancel',e=>e.preventDefault())
+ const form=d.querySelector('form'),input=d.querySelector('input'),err=d.querySelector('.pwa-err')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!matches(input.value)){err.textContent='That code doesn’t match. Check it against your Quick-Start guide and try again.';return}
+  try{localStorage.setItem(KEY,APP.hash)}catch{}
+  d.close();d.remove()
+ }
+ d.showModal();input.focus()
+ return d
+}
+if(!unlocked())gate()
+// Offline after the first visit, and ask the browser to keep this app's saved work.
+if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})
+window.pwaUnlock={sha256,norm,matches,unlocked,gate}
+})()
+</script>

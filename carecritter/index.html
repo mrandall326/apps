@@ -1,0 +1,179 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#293962"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CareCritter"><style>/* Added only to the hosted, installable versions. */
+#pwa-unlock{border:0;border-radius:18px;padding:26px;max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#1d1d24;background:#fff;box-shadow:0 20px 60px #0004}
+#pwa-unlock::backdrop{background:#293962}
+#pwa-unlock h2{margin:0 0 8px;font-size:24px}
+#pwa-unlock p{margin:0 0 14px}
+#pwa-unlock label{display:block;font-weight:600;margin-bottom:6px}
+#pwa-unlock input{display:block;width:100%;box-sizing:border-box;font:600 22px/1.2 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid #c9c9d3;border-radius:12px;min-height:52px}
+#pwa-unlock button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#293962;color:#d6ebfa;font:700 18px system-ui,sans-serif;margin-bottom:14px}
+#pwa-unlock .pwa-err{color:#b3261e;min-height:1.5em;margin:8px 0}
+#pwa-unlock .pwa-small{font-size:14px;color:#5b5b66;margin:0}
+@media (pointer:coarse){
+ button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea{min-height:44px}
+ input,select,textarea{font-size:16px!important}
+ input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}
+}
+</style><meta name=viewport content="width=device-width,initial-scale=1"><title>CareCritter · Pet sitter planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui;color:var(--ink)}header,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{padding:16px max(4%,(100% - 1100px)/2);background:white;border-bottom:1px solid #0001}strong{font-size:24px;letter-spacing:-1px;margin-right:auto}main,footer{max-width:1140px;margin:25px auto;padding:0 20px}.row,nav{margin:18px 0}nav{border-bottom:1px solid #0002}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #0002;background:white;padding:10px 14px;max-width:100%;border-radius:var(--r)}button,select{cursor:pointer;font-size:14px;font-weight:650}@media(hover:hover){button:hover{filter:brightness(.93)}}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--ink);color:white;border-color:transparent}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0}nav .on{border-color:var(--ink)}.hero{position:relative;overflow:hidden;background:var(--ink);color:white;border-radius:var(--r);padding:28px 32px}.hero svg{position:absolute;right:0;top:0;height:100%;width:34%}.hero>div{position:relative;max-width:73%}h1,h2,h3,p{margin:6px 0}h1{font-size:clamp(30px,4vw,48px);line-height:1.2;letter-spacing:-1.4px}h2{font-size:25px;margin-right:auto}small{display:block;font-size:14px}label{font-size:14px;font-weight:600;display:block;flex:1 1 125px}label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-weight:400;font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}article,section{background:white;border:1px solid #0001;border-radius:var(--r);padding:20px;break-inside:avoid;box-shadow:0 3px 8px #00000005}article,.hero,.line,section{overflow-wrap:anywhere}.line{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #0001}.grow{flex:1;min-width:0}.chip{background:var(--light);display:inline-block;padding:5px 11px;font-size:14px;border-radius:20px;font-weight:600}.note{background:var(--light);padding:12px 17px;border-radius:var(--r);margin:16px 0}footer{font-size:14px;justify-content:space-between}dialog{padding:24px;color:inherit;width:min(96vw,650px);border:0;border-radius:var(--r)}dialog::backdrop{background:#14262777}#err{color:#a72c10}form>label{margin:14px 0}textarea{min-height:95px}#msg:empty{display:none}
+@media(max-width:680px){main,footer{padding:0 12px;margin:14px auto}header{padding:12px;gap:6px}strong{width:100%}button,select{padding:10px}header button{flex:1}.hero{padding:20px}.hero svg{opacity:.4;width:43%;right:-25px}.hero>div{max-width:95%}nav{gap:1px}.line{flex-wrap:wrap}.line .grow{min-width:115px}article,section{padding:14px}}
+@media print{header,footer,nav,button,dialog,.screen,#msg,.hero svg{display:none!important}main{padding:0;margin:0}.hero,body,article,section,.chip,.note{color:black!important;background:white!important;box-shadow:none}.hero{padding:0}.hero>div{max-width:100%}h1{font-size:25px}.grid{display:block}article,section{border:1px solid #888;margin:8px 0;padding:10px}.line{break-inside:avoid}section{break-inside:auto}}
+:root{--bg:#f5f7ff;--ink:#293962;--light:#d6ebfa;--r:21px}.hero{background:#344682}.face{width:62px;height:62px;border-radius:50%;object-fit:cover;font-size:30px;background:#fff0cb;display:grid;place-items:center;flex-shrink:0}.line{padding:17px 0}.time{font-size:20px;font-weight:700;width:84px}.done{background:#def4e0}.notes{white-space:pre-wrap}.line b{font-size:17px}progress{width:100%;height:12px;accent-color:#359472}.print{display:none}@media print{.print{display:block}.face{width:42px;height:42px}.line{padding:10px 0}}
+
+@media print{*{box-shadow:none!important}body{margin:0!important}body>header,footer,dialog,nav,.screen,button{display:none!important}section,article{overflow:visible}article{break-inside:avoid}h1,h2,h3{break-after:avoid}}
+@media screen and (max-width:680px){button,select{min-height:44px}input,select,textarea{font-size:16px!important}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:0 0 auto;white-space:nowrap}dialog{padding:16px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto}h2{font-size:21px}footer{gap:10px}}
+.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:13px 16px;font-size:16px}button.cancel{background:#b42318;color:white;border-color:transparent}
+:focus-visible{outline:3px solid #ca5a14;outline-offset:3px}
+</style>
+<header><strong>🐾 CareCritter</strong><button onclick="loadFile.click()">Open</button><input hidden type=file id=loadFile accept="application/json,.json"><button onclick="save()">Save file</button><button onclick="window.print()">Print / PDF</button><button class=primary onclick="fresh()">+ Household</button></header>
+<main><div id=top></div><div class=note id=msg role=status></div><div id=view></div></main><footer><span id=status></span><button id=sitterBtn onclick="askSitter()"></button><button onclick="example()">Load example</button></footer>
+<dialog id=modal><form id=form><div class=row><h2 id=heading></h2></div><div id=fields></div><p id=err role=alert></p><div class=actions><button type=button class=cancel onclick="modal.close()">Cancel</button><button class=primary id=submitBtn>Save changes</button></div></form></dialog>
+<script>
+'use strict';
+const brand='CareCritter', $=id=>document.getElementById(id),e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),json=JSON.stringify,copy=structuredClone;
+let book,state,page=0,dirty=false,sitter='';
+const draftKey='carecritter.v2',sitterKey='carecritter.sitter';
+function use(i){book.cur=i;state=book.homes[i]}
+function check(ok,msg='Invalid project data'){if(!ok)throw Error(msg)}
+function field(label,name,value='',type='text',attrs='required'){return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+e(value)+'" '+attrs+'></label>'}
+function area(label,name,value='',attrs=''){return '<label>'+label+'<textarea name="'+name+'" '+attrs+'>'+e(value)+'</textarea></label>'}
+function edit(title,fields,handler,submit='Save changes',quiet=false){
+ $('heading').textContent=title;$('fields').innerHTML=fields;$('err').textContent='';$('submitBtn').textContent=submit;
+ $('form').onsubmit=async evt=>{evt.preventDefault();let old=copy(book),oldPage=page,before=state;$('submitBtn').disabled=true;try{let data=Object.fromEntries(new FormData(evt.target));for(let k in data)if(typeof data[k]==='string')data[k]=data[k].trim();await handler(data);validateBook(book);$('modal').close();quiet?draw():changed(state===before?state:null)}catch(ex){book=old;use(book.cur);page=oldPage;$('err').textContent=ex.message}finally{$('submitBtn').disabled=false}};
+ $('modal').showModal()
+}
+function hero(kicker,title,sub){$('top').innerHTML='<div class=hero><svg viewBox="0 0 350 180" aria-hidden="true"><g transform="rotate(-9 110 100)"><path fill="#edaa64" d="M38 100L40 26 87 56Q112 46 130 54L172 21 179 105Q175 170 105 165T38 100"/><path fill="#fff2ca" d="M64 106Q105 90 153 104Q163 163 109 165T64 106"/><g fill="#242448"><circle cx="74" cy="87" r="6"/><circle cx="140" cy="87" r="6"/><path d="M97 108h20l-10 10z"/></g><path d="M88 123q10 9 19-6 9 15 19 6M67 116l-49-9m49 17-48 5m127-13 48-10m-48 18 47 6" stroke="#242448" stroke-width="3" fill="none"/></g><g transform="rotate(9 239 92)"><rect x="175" y="37" width="130" height="136" rx="59" fill="#fff0cc"/><path fill="#ba704b" d="M211 43Q155 22 149 107Q191 130 211 43M266 41Q322 26 328 110Q286 125 266 41"/><g fill="#292346"><circle cx="212" cy="95" r="6"/><circle cx="267" cy="95" r="6"/><ellipse cx="240" cy="116" rx="14" ry="10"/></g><path d="M228 133v9a12 12 0 0 0 24 0v-9" fill="#fa9a90"/><path d="M218 129q11 12 22-6 11 18 22 6" stroke="#242448" stroke-width="3" fill="none"/></g></svg><div><small>'+e(kicker)+'</small><h1>'+e(title)+'</h1>'+e(sub)+'</div></div>'}
+function tabs(names){return '<nav>'+names.map((v,i)=>'<button aria-pressed="'+(i===page)+'" class="'+(i===page?'on':'')+'" onclick="page='+i+';draw()">'+v+'</button>').join('')+'</nav>'}
+let rev=0,clash=false;
+function stored(){try{return JSON.parse(localStorage.getItem(draftKey))}catch{return null}}
+function keep(){try{let cur=stored();if(cur&&typeof cur==='object'&&(cur.rev||0)!==rev){clash=true;return}rev++;localStorage.setItem(draftKey,json({book,dirty,rev}));clash=false}catch{}}
+function restore(){let d=stored();if(!d||typeof d!=='object')return false;rev=d.rev||0;if(d.book)try{validateBook(d.book);book=d.book;use(book.cur);state.day=today();page=0;dirty=d.dirty===true;draw();return true}catch{}return false}
+function synced(value){let d;try{d=JSON.parse(value)}catch{return}if(!d||typeof d!=='object'||!d.book)return;try{validateBook(d.book)}catch{return}let name=state&&state.name;book=d.book;let i=book.homes.findIndex(h=>h.name===name);use(i>=0?i:book.cur);dirty=d.dirty===true;rev=d.rev||0;clash=false;draw();$('status').textContent='Updated with changes made in another tab.'}
+window.addEventListener?.('storage',ev=>{if(ev.key===draftKey&&ev.newValue)synced(ev.newValue)});
+// Once a household is edited it belongs to the sitter, so it stops counting as example data and is never cleared away.
+function changed(touched=state){if(touched)delete touched.sample;dirty=true;keep();draw()}
+function draw(){render();$('sitterBtn').textContent=sitter?'Sitter: '+sitter+' · Change':'Set sitter name';$('status').textContent=clash?'Another tab changed this planner, so this tab’s last change wasn’t kept in the browser. Reload this page to pick up the latest.':(state.sample?'Example data · ':'')+(dirty?'Unsaved · ':'')+'Use Save file to keep a copy. Data stays on this device.'}
+function replace(next){validateBook(next);if(dirty&&!confirm('Discard unsaved changes?'))return false;book=next;use(book.cur);page=0;dirty=false;keep();draw();return true}
+function example(){replace({homes:copy(samples),cur:0})}
+function toBook(p){check(p&&p.brand===brand,'Choose a '+brand+' project file.');if(p.book)return p.book;check(p.state&&typeof p.state==='object','Choose a '+brand+' project file.');return {homes:[p.state],cur:0}}
+function fileName(label){return brand+'-'+label.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+new Date().toISOString().slice(0,10)+'.json'}
+function download(name,data){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([json(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return a.download}
+function save(){let name=download(fileName(book.homes.length>1?'all-households':state.name||'project'),{brand,version:2,book});dirty=false;keep();draw();$('status').textContent='Check Downloads for '+name+' before closing. Keep project files private.'}
+function saveOne(){let name=download(fileName(state.name||'household'),{brand,version:2,book:{homes:[copy(state)],cur:0}});$('status').textContent='Saved only '+state.name+' as '+name+'. Send this file to the owner.'}
+function merge(incoming){validateBook(incoming);if(book.homes.every(h=>h.sample)){if(replace(incoming)){state.day=today();keep();draw()}return}
+ let next=copy(book),last=next.cur;
+ for(let h of incoming.homes){let i=next.homes.findIndex(x=>x.name.toLowerCase()===h.name.toLowerCase());if(i>=0){if(!confirm('Replace your copy of '+h.name+' with the one in this file?'))continue;next.homes[i]=h;last=i}else{next.homes.push(h);last=next.homes.length-1}}
+ next.cur=last;validateBook(next);book=next;use(last);state.day=today();page=0;changed(null)}
+$('loadFile').onchange=async function(){try{merge(toBook(JSON.parse(await this.files[0].text())))}catch(ex){alert(ex.message)}finally{this.value=''}}
+window.onbeforeunload=ev=>{if(dirty||$('modal').open){ev.preventDefault();ev.returnValue=true}};
+function today(){let t=new Date;return [t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-')}
+const samples=[{sample:true,name:'The Parker household',contact:'Sam · 555-0100',vet:'Pine Street Animal Clinic · 555-0101',notes:'Leashes are on the hook by the front door.',day:today(),pets:[{name:'Biscuit',desc:'Golden retriever · blue collar',notes:'Keep the garden gate closed.',pic:''},{name:'Fig',desc:'Tabby · white paws',notes:'Usually naps on the upstairs chair.',pic:''}],tasks:[['07:30',0,'Breakfast','Blue bowl · portion in fridge'],['08:00',1,'Breakfast','Open the labeled morning pouch'],['08:30',0,'Walk','Loop around the park'],['12:00',1,'Play','Feather toy'],['17:30',0,'Dinner','Labeled evening container'],['18:00',1,'Dinner','Evening pouch · refresh water']].map(([time,pet,title,notes])=>({time,pet,title,notes,log:{}}))},
+ {sample:true,name:'The Lee household',contact:'Jo · 555-0102',vet:'Harbor Vet · 555-0103',notes:'Spare key is with the neighbor at number 12.',day:today(),pets:[{name:'Pepper',desc:'Black cat · green collar',notes:'Shy with new people. Give her a minute.',pic:''}],tasks:[['08:00',0,'Breakfast','Half a pouch in the blue dish'],['08:10',0,'Litter','Scoop the box in the laundry room'],['18:00',0,'Dinner','Half a pouch and fresh water']].map(([time,pet,title,notes])=>({time,pet,title,notes,log:{}}))}];
+const validTime=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+function validateBook(b){check(b&&Array.isArray(b.homes)&&b.homes.length>0&&b.homes.length<=300&&Number.isInteger(b.cur)&&b.cur>=0&&b.cur<b.homes.length);for(let h of b.homes)validate(h);let names=b.homes.map(h=>h.name.toLowerCase());check(new Set(names).size===names.length,'Two households have the same name. Give each one a different name.')}
+function validate(s){
+ check([s.name,s.contact,s.vet,s.notes,s.day].every(x=>typeof x==='string')&&s.name&&/^\d{4}-\d\d-\d\d$/.test(s.day));
+ for(let p of s.pets)check(p.name&&[p.name,p.desc,p.notes,p.pic].every(x=>typeof x==='string')&&(!p.pic||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.pic)),'Check pet name and photo.');
+ for(let t of s.tasks)check(!Array.isArray(t.log)&&Number.isInteger(t.pet)&&s.pets[t.pet]&&validTime(t.time)&&typeof t.title==='string'&&t.title&&typeof t.notes==='string'&&t.log&&Object.values(t.log).every(x=>validTime(x.time)&&typeof x.by==='string'&&(x.who===undefined||typeof x.who==='string'&&x.who.length<=60)&&(x.note===undefined||typeof x.note==='string'&&x.note.length<=500)),'Check task details.')
+}
+function fresh(){home(true)}
+function home(reset=false){
+ let s=reset?{}:state,others=book.homes.length>1;
+ edit(reset?'Add a household':'Household details',field('Household','name',s.name)+field('Owner and phone','contact',s.contact,'text','')+field('Vet and phone','vet',s.vet,'text','')+area('House notes','notes',s.notes)+(!reset&&others?'<label><input type=checkbox name=remove style="width:auto;display:inline"> Remove this household and its history</label>':''),d=>{
+ if(d.remove){check(confirm('Remove '+state.name+' and all of its pets, tasks and history from this device?'),'Removal canceled.');book.homes.splice(book.cur,1);use(Math.min(book.cur,book.homes.length-1));page=0;return}
+ delete d.remove;
+ if(reset){book.homes=book.homes.filter(h=>!h.sample);book.homes.push({day:today(),tasks:[],pets:[]});use(book.homes.length-1);page=1}
+ Object.assign(state,d)
+ })
+}
+function switchHome(i){if(!book.homes[i])return;use(i);state.day=today();page=0;keep();draw()}
+async function photo(file){let img=await createImageBitmap(file),c=document.createElement('canvas');c.width=c.height=240;let side=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,240,240);img.close();return c.toDataURL('image/jpeg',.84)}
+function pet(i=-1){
+ let p=state.pets[i]||{};
+ edit(i<0?'Add pet':'Pet profile',field('Pet name','name',p.name)+field('How to identify this pet','desc',p.desc,'text','')+field('Photo (optional)','pic','','file','accept="image/jpeg,image/png,image/webp"')+area('Care notes','notes',p.notes)+(i<0?'':'<label><input type=checkbox name=remove style="width:auto;display:inline"> Remove pet without tasks</label>'),async d=>{
+ if(d.remove){check(!state.tasks.some(t=>t.pet===i),'Remove this pet’s tasks first.');state.pets.splice(i,1);for(let t of state.tasks)if(t.pet>i)t.pet--;return}
+ check(i<0||p.name===d.name||!state.tasks.some(t=>t.pet===i&&Object.keys(t.log).length),'This name is linked to completed tasks. Keep the current name.');check(d.name&&!state.pets.some((v,j)=>j!==i&&v.name===d.name),'Enter a unique name or nickname.');
+ check(d.pic.size<16000000,'Choose a photo under 16 MB.');d.pic=d.pic.size?await photo(d.pic):p.pic||'';state.pets[i<0?state.pets.length:i]=d
+ })
+}
+function task(i=-1){
+ let t=state.tasks[i]||{};
+ edit(i<0?'Add daily task':'Edit daily task','<label>Pet<select name=pet>'+state.pets.map((p,j)=>'<option value="'+j+'" '+(t.pet===j?'selected':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>'+field('Time','time',t.time||'08:00','time')+field('Task','title',t.title)+area('Exact instructions from owner','notes',t.notes)+'<small>Repeats daily. Tasks with logged completions are locked. Save a copy before replacing logged instructions.</small>'+(i<0?'':'<label><input type=checkbox name=remove style="width:auto;display:inline"> Delete task and its history</label>'),d=>{
+ if(d.remove){check(confirm('Delete this task and all recorded completions?'),'Deletion canceled.');state.tasks.splice(i,1);return}
+ d.pet=+d.pet;check(d.title,'Enter a task.');check(!state.tasks.some((v,j)=>i!==j&&v.time===d.time&&v.pet===d.pet&&v.title.toLowerCase()===d.title.toLowerCase()),'This task already exists at that time.');
+ check(!t.log||!Object.keys(t.log).length,'This task has history. Save a backup and remove the task before replacing it.');
+ state.tasks[i<0?state.tasks.length:i]={...d,log:{}}
+ })
+}
+function initials(name){return name.trim().split(/\s+/).filter(Boolean).map(w=>[...w][0]).join('').toUpperCase().slice(0,4)}
+function loadSitter(){try{sitter=(localStorage.getItem(sitterKey)||'').slice(0,60)}catch{sitter=''}}
+function askSitter(){edit('Who\u2019s pet sitting today?','<p>Your initials will fill in automatically when you check off a task.</p>'+field('Your name','sitter',sitter,'text','required maxlength=60 autocomplete=name'),d=>{check(d.sitter&&initials(d.sitter),'Enter your name.');sitter=d.sitter;try{localStorage.setItem(sitterKey,sitter)}catch{}},'Confirm',true)}
+function complete(i){
+ let t=state.tasks[i],day=state.day,mine=initials(sitter);
+ if(t.log[day]){if(confirm('Clear this completion for '+day+'?')){delete t.log[day];changed()}return}
+ edit('Record '+state.pets[t.pet].name+' · '+t.title+' · '+day,field('Completed at','time',new Date().toTimeString().slice(0,5),'time')+field(sitter?'Initials (from your name, '+e(sitter)+')':'Sitter initials','by',mine,'text','required maxlength=16')+area('Note for the owner (optional)','note','','maxlength=500'),d=>{check(d.by,'Add initials.');if(!d.note)delete d.note;if(sitter&&d.by===mine)d.who=sitter;t.log[day]=d},'Mark complete')
+}
+function face(p){return p.pic?'<img class=face alt="" src="'+p.pic+'">':'<span class=face>'+e(p.name[0])+'</span>'}
+function history(s){
+ let entries=[];
+ for(let t of s.tasks)for(let [date,a] of Object.entries(t.log))entries.push([date,a.time,s.pets[t.pet].name,t.title,a.who?a.by+' ('+a.who+')':a.by].concat(a.note?['Note: '+a.note]:[]));
+ return entries.sort((a,b)=>b[0].localeCompare(a[0])||a[1].localeCompare(b[1]))
+}
+function timeline(s){return s.tasks.map((t,i)=>({...t,i,done:t.log[s.day]})).sort((a,b)=>a.time.localeCompare(b.time))}
+function render(){
+ let s=state,list=timeline(s),done=list.filter(t=>t.done).length;
+ hero((s.sample?'EXAMPLE · ':'')+'Pet sitter planner',s.name,s.day+' · '+s.pets.length+' pets · '+done+' of '+list.length+' tasks complete');
+ $('view').innerHTML=(book.homes.length>1?'<div class="row screen"><label class=grow>Household<select onchange="switchHome(+this.value)">'+book.homes.map((h,i)=>'<option value="'+i+'" '+(i===book.cur?'selected':'')+'>'+e(h.name)+'</option>').join('')+'</select></label></div>':'')+tabs(['Daily care','Pet profiles','History'])+
+ '<div class=note><b>Owner</b> '+e(s.contact||'Missing contact')+'　 <b>Vet</b> '+e(s.vet||'Missing contact')+' <button onclick="home()">Edit details</button>'+(book.homes.length>1?' <button onclick="saveOne()">Save this household</button>':'')+'<div class=notes>'+e(s.notes)+'</div></div>'+
+ (page===2?'<section><h2>Recorded completions</h2>'+(history(s).map(r=>'<div class=line>'+r.map(e).join(' · ')+'</div>').join('')||'No completed tasks yet.')+'</section>':page===1?'<div class=row><h2>Pet profiles</h2><button class=primary onclick="pet()">+ Pet</button></div><div class=grid>'+s.pets.map((p,i)=>'<article>'+face(p)+'<h3>'+e(p.name)+'</h3>'+e(p.desc)+'<p class=notes>'+e(p.notes)+'</p><button onclick="pet('+i+')">Edit profile</button></article>').join('')+'</div>':
+ '<div class=row><h2>Daily checklist</h2><input class=screen aria-label="Care date" type=date value="'+s.day+'" onchange="if(/^([0-9]{4})-[0-9]{2}-[0-9]{2}$/.test(this.value)){state.day=this.value;changed(null)}"><button onclick="pet()">+ Pet</button><button class=primary onclick="task()" '+(!s.pets.length?'disabled':'')+'>+ Task</button></div><progress class=screen max="'+(list.length||1)+'" value="'+done+'"></progress><section>'+list.map(t=>{let p=s.pets[t.pet];return '<div class=line><span class=time>'+t.time+'</span>'+face(p)+'<div class=grow><b>'+e(p.name)+' · '+e(t.title)+'</b><div class=notes>'+e(t.notes)+'</div><small>'+e([p.desc,p.notes].filter(Boolean).join(' · '))+'</small></div>'+(t.done?'<span class=chip>'+t.done.time+' · '+e(t.done.by)+'</span>'+(t.done.note?'<div class=notes style="flex-basis:100%">Note: '+e(t.done.note)+'</div>':''):'<span class=print>□ Time ______ Initials ____</span>')+'<button onclick="complete('+t.i+')" class="'+(t.done?'done':'primary')+'">'+(t.done?'Undo':'Done')+'</button><button onclick="task('+t.i+')">Edit</button></div>'}).join('')+(list.length?'':'Add a pet and a daily task to start.')+'</section><p class=screen>Choose a date to view that day’s log. Save your updated file after each shift. Files do not sync, so use Save this household to send an owner just their own household.</p>')
+}
+
+loadSitter();restore()||example();if(!sitter)askSitter()
+</script></html>
+<script>// Added only to the hosted, installable versions. The offline downloads don't include it.
+;(()=>{
+const APP={"slug": "carecritter", "title": "CareCritter", "salt": "carecritter:0a68bbc9114098d6", "hash": "f5e03d8908a5c1c0d5514d74fc5b526ba6f13d1d43fbbcdeb3e01a0ca7f7d6fa"},KEY=APP.slug+'.unlocked'
+// SHA-256 written out so the check also works where crypto.subtle isn't available.
+function sha256(text){
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]
+ const bytes=[...new TextEncoder().encode(text)],bits=bytes.length*8
+ bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0)
+ for(let i=7;i>=0;i--)bytes.push(i>3?0:(bits>>>(i*8))&255)
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
+ const r=(x,n)=>(x>>>n)|(x<<(32-n))
+ for(let o=0;o<bytes.length;o+=64){
+  const w=new Array(64)
+  for(let i=0;i<16;i++)w[i]=(bytes[o+i*4]<<24)|(bytes[o+i*4+1]<<16)|(bytes[o+i*4+2]<<8)|bytes[o+i*4+3]
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let [a,b,c,d,e,f,g,k]=h
+  for(let i=0;i<64;i++){const t1=(k+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;k=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+  h=h.map((v,i)=>(v+[a,b,c,d,e,f,g,k][i])|0)
+ }
+ return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')
+}
+const norm=code=>String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')
+const matches=code=>sha256(APP.salt+norm(code))===APP.hash
+const unlocked=()=>{try{return localStorage.getItem(KEY)===APP.hash}catch{return false}}
+function gate(){
+ const d=document.createElement('dialog');d.id='pwa-unlock'
+ d.innerHTML='<form novalidate><h2>'+APP.title+'</h2><p>Enter the unlock code from your Quick-Start guide. You only need to do this once on this device.</p><label for=pwa-code>Unlock code</label><input id=pwa-code autocomplete=off autocapitalize=characters spellcheck=false inputmode=text placeholder="ABCD-1234"><p class=pwa-err role=alert></p><button>Unlock</button><p class=pwa-small>The code is in the Quick-Start PDF that came with your Etsy download.</p></form>'
+ document.body.append(d)
+ d.addEventListener('cancel',e=>e.preventDefault())
+ const form=d.querySelector('form'),input=d.querySelector('input'),err=d.querySelector('.pwa-err')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!matches(input.value)){err.textContent='That code doesn’t match. Check it against your Quick-Start guide and try again.';return}
+  try{localStorage.setItem(KEY,APP.hash)}catch{}
+  d.close();d.remove()
+ }
+ d.showModal();input.focus()
+ return d
+}
+if(!unlocked())gate()
+// Offline after the first visit, and ask the browser to keep this app's saved work.
+if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})
+window.pwaUnlock={sha256,norm,matches,unlocked,gate}
+})()
+</script>

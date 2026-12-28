@@ -1,0 +1,265 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#362238"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Recital"><style>/* Added only to the hosted, installable versions. */
+#pwa-unlock{border:0;border-radius:18px;padding:26px;max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#1d1d24;background:#fff;box-shadow:0 20px 60px #0004}
+#pwa-unlock::backdrop{background:#362238}
+#pwa-unlock h2{margin:0 0 8px;font-size:24px}
+#pwa-unlock p{margin:0 0 14px}
+#pwa-unlock label{display:block;font-weight:600;margin-bottom:6px}
+#pwa-unlock input{display:block;width:100%;box-sizing:border-box;font:600 22px/1.2 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid #c9c9d3;border-radius:12px;min-height:52px}
+#pwa-unlock button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#362238;color:#faf8f6;font:700 18px system-ui,sans-serif;margin-bottom:14px}
+#pwa-unlock .pwa-err{color:#b3261e;min-height:1.5em;margin:8px 0}
+#pwa-unlock .pwa-small{font-size:14px;color:#5b5b66;margin:0}
+@media (pointer:coarse){
+ button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea{min-height:44px}
+ input,select,textarea{font-size:16px!important}
+ input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}
+}
+</style><meta name=viewport content="width=device-width,initial-scale=1"><title>Recital Ribbon · Dance recital organizer</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#faf8f6;color:#362238;font:16px/1.5 system-ui}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:white;padding:17px max(4%,(100% - 1120px)/2);border-bottom:1px solid #eee4e8}strong{font:bold 25px Georgia;letter-spacing:-1px;margin-right:auto}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #ded6dc;background:white;border-radius:9px;padding:10px 14px;max-width:100%}button,select{cursor:pointer;font-size:14px;font-weight:600}@media(hover:hover){button:not(.primary):not(.cancel):not(:disabled):hover{background:#f6e2eb;color:#762047}}button:disabled{opacity:.45;cursor:default}.primary{background:#502549;color:white;border-color:transparent}.pink{color:#ffb8c5}main{max-width:1160px;margin:28px auto;padding:0 20px}.hero{border-radius:20px;background:linear-gradient(113deg,#341634,#612b51);color:white;padding:32px 36px;position:relative;overflow:hidden}.hero svg{position:absolute;right:0;top:0;height:100%;width:42%;pointer-events:none}.hero div{position:relative;max-width:66%}h1{font:normal clamp(32px,4vw,52px)/1.1 Georgia;margin:10px 0 18px;overflow-wrap:anywhere}small{font:bold 11px system-ui;letter-spacing:1.5px;text-transform:uppercase}.hero button{border:none;padding:6px 10px;background:#fff2;color:white}nav{margin:22px 0;border-bottom:1px solid #ddd1d8;gap:20px}nav button{background:none;padding:12px 3px;border:0;border-bottom:3px solid transparent;border-radius:0;color:#736973}nav button.active{color:#9c3159;border-color:#ae3868}.row{margin:16px 0}h2{font:normal 28px Georgia;margin:0 auto 0 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(314px,100%),1fr));gap:17px}article{background:white;border-radius:14px;border:1px solid #e5dce0;overflow-wrap:anywhere;box-shadow:0 3px 5px #4c143406;break-inside:avoid;overflow:hidden}section{padding:18px 21px}article .row{margin:0 0 12px}h3{margin:0 auto 0 0;font: bold 22px Georgia}em{font:600 12px system-ui;color:#833151;background:#fae6ed;border-radius:6px;padding:5px 8px}b{display:block;margin:6px 0}.muted,footer{color:#776b75;font-size:13px}.cue{background:#f6f0f7;padding:13px 20px;border-top:1px dashed #d6c7d2}.rush{background:#ffebe3;color:#903623}footer{margin:26px 0;justify-content:space-between}dialog{width:min(850px,96vw);border:0;border-radius:16px;color:inherit;padding:24px}dialog::backdrop{background:#31162f99}textarea{width:100%;white-space:pre;font:14px/1.8 monospace;height:230px}input[type=number]{width:85px}#err{color:#ac2424;white-space:pre-line}label{display:block}p{margin:10px 0}#summary{display:none}#filter{width:180px}#logo{width:38px}summary{cursor:pointer}input[type=checkbox]{accent-color:#973357}#notice{color:#903623}article:has(.cue){display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:700px){main{padding:0 12px;margin-top:12px}header{gap:5px}strong{min-width:72%}header button{flex:1;padding:9px 4px}.hero{padding:22px}.hero svg{right:-55px;width:65%;opacity:.55}.hero div{max-width:90%}nav{gap:9px;margin:10px 0}nav button{font-size:13px}.row h2{width:100%}#filter{width:100%}}
+@media print{body{background:white;color:black}body>header,.hero,nav,main>.row,footer,dialog,#notice,details,main>.muted{display:none!important}main{margin:0;padding:0}#summary{display:block;margin-bottom:8px}#cards{display:block;columns:2;column-gap:6mm}article{display:block!important;width:100%;margin-bottom:4mm;box-shadow:none;border:1px dashed black;border-radius:0;overflow:visible}section,.cue{padding:10px}.muted,.cue,em{color:black}.rush{border-top:3px solid black!important;font-weight:700}h3{font-size:18px}}
+@media print{*{box-shadow:none!important}body{margin:0!important}body>header,footer,dialog,nav,.screen,button{display:none!important}section,article{overflow:visible}article{break-inside:avoid}h1,h2,h3{break-after:avoid}}
+@media screen and (max-width:700px){button,select{min-height:44px}input,select,textarea{font-size:16px!important}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:0 0 auto;white-space:nowrap}dialog{padding:16px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto}h2{font-size:24px}.hero button{min-height:36px}textarea{height:200px}footer{gap:10px}}
+.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:13px 16px;font-size:16px}button.cancel,button.cancel:hover{background:#b42318;color:white;border-color:transparent}
+:focus-visible{outline:3px solid #ca5a14;outline-offset:3px}
+</style><style id=paper></style>
+<header><svg id=logo viewBox="0 0 60 60" fill="#a43864"><path d="M29 26Q-2 -12 3 24Q5 41 27 30L8 50L21 48L23 58L32 31L39 57L45 47L56 49L34 29Q62 43 56 12Q52 1 29 26M23 25Q6 30 10 16M37 25Q52 29 50 15" fill-rule="evenodd"/></svg><strong>Recital Ribbon</strong><button onclick="newShow()">New recital</button><button onclick="openFile.click()">Open project</button><input hidden type=file id=openFile accept="application/json,.json"><button onclick="save()">Save project</button><button class=primary onclick="edit()">Edit / import roster</button></header>
+<main><div class=hero>
+<svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMid slice" aria-hidden=true>
+<defs><linearGradient id=satin x2="1" y2=".4"><stop stop-color="#d55d82"/><stop offset=".32" stop-color="#ffc7b8"/><stop offset=".58" stop-color="#be436d"/><stop offset=".85" stop-color="#ffbaba"/><stop offset="1" stop-color="#f3839b"/></linearGradient><path id=spark d="M0 -14Q1 0 11 0Q1 1 0 14Q-1 1 -11 0Q-1 0 0 -14" fill="#ffdbbe"/></defs>
+<g fill="url(#satin)" transform="rotate(-14 230 90)"><path d="M230 90C40 126 91 -83 230 90C141 -22 78 108 230 76M230 90C358 -83 440 114 230 93C403 97 355 -14 230 105" fill-rule="evenodd"/><path d="M227 82C151 202 64 69 -28 206L-10 230C55 94 184 230 239 90M223 91C292 129 239 261 485 153L485 123C302 243 310 101 232 78"/><rect x="214" y="70" rx="9" width="36" height="38"/></g><use href="#spark" x="76" y="68"/><use href="#spark" x="335" y="122"/><use href="#spark" x="194" y="173"/><use href="#spark" x="392" y="34"/></svg>
+<div><small class=pink id=badge></small><h1 id=title></h1><span id=stats></span> <button onclick="tab=1;render()" id=alerts></button></div></div>
+<nav id=tabs></nav><div class=row><h2 id=heading></h2><input type=search placeholder="Find a dancer" aria-label="Find a dancer" id=filter><select id=shows aria-label="Select show"></select><select id=size aria-label="Paper size"><option>Letter</option><option>A4</option></select><button class=primary id=printBtn onclick="window.print()">Print / PDF</button></div>
+<div class=row><label><input type=checkbox id=changed> Only revised tags</label><button id=mark onclick="baseline()">Mark tags as printed</button><span id=count class=muted></span></div>
+<div id=notice role=status></div><div id=summary></div><div id=cards></div>
+<footer>Roster stays on this device · Save a project before closing<button onclick="help.showModal()">How it works and what the words mean</button></footer></main>
+<dialog id=help><h2>What Recital Ribbon does</h2><p>You give it your recital roster, one row for each dancer in each routine. It works out every costume change, flags the quick ones, and prints a tag for every costume bag, a packing list for every dancer, a crew sheet of every change in show order, and a line-up sheet for each routine.</p><h3>Words used here</h3><p><b>Routine</b> A dance in the show, also called a number. <b>Running order</b> The order the routines happen in, numbered 1, 2, 3 in the Number column. <b>Costume change</b> A dancer changing outfits between two of their routines. <b>Quick change</b> A costume change with very little time, which needs a helper ready backstage. <b>Back-to-back</b> A dancer in two routines in a row, with no routine in between. <b>Intermission</b> The break in the middle of the show. <b>Garment bag</b> The hanging bag each costume travels in. The costume tag goes on it. <b>Line-up</b> The dancers in a routine, gathered by the side of the stage before they go on. <b>Revision</b> Each time you update the roster, the revision number goes up, so you can tell old printouts from new ones.</p><h3>Tips</h3><p>Start a new recital to clear the print history. Each tag goes on the costume bag for that routine. Print all tags before choosing Mark tags as printed, then save the project. After the roster changes, tick Only revised tags to print just the new ones and see which old ones to throw away. For clean cut lines, turn off headers and footers in your browser’s print settings.</p><button onclick="help.close()">Close</button></dialog>
+<dialog id=editor><div class=row><h2>Show setup</h2></div>
+<div class=row><label>Recital name<br><input id=showName maxlength=90></label><label>How to spot quick changes<br><select id=mode><option value=gap>By routines in between (most studios)</option><option value=time>By minutes (needs start and end times)</option></select></label><label>Quick-change limit<br><input type=number min=0 max=999 id=limit></label></div>
+<p class=muted>By routines: a change is quick when this many routines or fewer come between a dancer’s two routines, so 1 flags back-to-back routines and one routine in between. Changes across intermission aren’t counted as quick. By minutes: a change is quick when there are fewer than this many minutes between the end of one routine and the start of the next.</p>
+<div class=row><button onclick="csv.click()">Load CSV</button><input hidden type=file id=csv accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values"><button onclick="roster.value=header+'\n';roster.focus()">Clear rows</button><button onclick="download('Recital-Roster-Example.csv',demo)">Example CSV</button><button onclick="roster.value=demo">Use example</button></div>
+<p class=muted>Required columns: Show, Number, Routine, Dancer and Costume. Optional: Accessories, Notes, Start, End, ID and Override. Number is the routine’s place in the running order. For a whole class on one row, use a Dancers column with names separated by semicolons. Add a row with Routine set to Intermission and Number set to the routine it follows. Notes print on the tags, so use them for hair, tights, the dressing room or who helps with the change. Override: yes always counts a costume change, no never does. Other columns are ignored.</p>
+<textarea id=roster aria-label="Roster" spellcheck=false></textarea>
+<div class=row><label>Costume heading <input id=cost maxlength=32></label><label>Accessories heading <input id=acc maxlength=32></label></div>
+<div id=err role=alert></div><div class=actions><button class=cancel onclick="editor.close()">Cancel</button><button class=primary onclick="applyEdit()">Update recital</button></div></dialog>
+<script>
+'use strict';
+const header='Show,Number,Routine,Dancer,Costume,Accessories,Notes,Start,End,ID,Override';
+const demo=header+`
+Friday,1,First Light,Maya R.,Blush chiffon dress,Ballet slippers,Low bun,6:00 PM,6:03 PM,,
+Friday,1,First Light,Ella C.,Blush chiffon dress,Ballet slippers,Low bun,6:00 PM,6:03 PM,,
+Friday,2,Blue Hour,Noa J.,Navy leotard,Silver hair clip,,6:03 PM,6:06 PM,,
+Friday,3,City Lights,Maya R.,Gold fringe,Tap shoes + bow,Change in the stage-left tent,6:06 PM,6:09 PM,,
+Friday,3,City Lights,Sofia A.,Gold fringe,Tap shoes + bow,,6:06 PM,6:09 PM,,
+Friday,3,Intermission,,,,,,,,
+Friday,4,Afterglow,Noa J.,Rose tutu,Pink tights,,6:25 PM,6:28 PM,,
+Friday,5,Stardust,Ella C.,Silver dress,White gloves,,6:28 PM,6:31 PM,,
+Friday,5,Stardust,Sofia A.,Silver dress,White gloves,,6:28 PM,6:31 PM,,
+Friday,6,Final Bow,Maya R.,Studio tee,Black leggings,,6:31 PM,6:34 PM,,`;
+const el=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),key=JSON.stringify;
+let project={name:'Spring Showcase',raw:demo,mode:'gap',limit:1,cost:'Costume',acc:'Accessories',rev:1,base:[],sample:true},tab=0,rows=[],dirty=false;
+const isBreak=r=>/^intermission$/i.test(r.trim());
+function parse(raw){
+ let sep=raw.split('\n')[0].includes('\t')?'\t':',',q=false,v='',line=[],data=[];
+ for(let i=0;i<=raw.length;i++){
+ let c=raw[i]??'\n';
+ if(c==='"'){if(q&&raw[i+1]==='"'){v+='"';i++}else q=!q}
+ else if(!q&&(c===sep||c==='\n')){line.push(v.trim());v='';if(c==='\n'){if(line.some(Boolean))data.push(line);line=[]}}
+ else v+=c
+ }
+ if(data.length>5001)throw Error('Split this roster into files of at most 5,000 entries.');if(q)throw Error('Unclosed quote in roster.');
+ let heads=data.shift()?.map(x=>x.toLowerCase())||[],fields=header.toLowerCase().split(',').concat('dancers');
+ if(new Set(heads).size!==heads.length)throw Error('Each column heading can only appear once.');
+ let need=['show','number','routine','dancer','costume'].filter(x=>x==='dancer'?!heads.includes('dancer')&&!heads.includes('dancers'):!heads.includes(x));
+ if(need.length)throw Error('Add these columns to your roster: '+need.map(x=>x[0].toUpperCase()+x.slice(1)).join(', ')+'. The example CSV shows the headings to use.');
+ if(!data.length)throw Error('Add at least one dancer.');
+ let names=new Map,acts=new Map,seen=new Set,result=[];
+ data.forEach((line,i)=>{
+ let [s,n0,r,d,c,a,notes,start,end,id,o,many]=fields.map(x=>line[heads.indexOf(x)]||''),n=Number(n0);
+ function fail(msg){throw Error('Row '+(i+2)+' — '+msg)}
+ if(line.length>heads.length)fail('This row has more cells than there are headings. Check for an extra comma.');
+ if(!s)fail('Show is blank. Give each performance a name, like Friday or Saturday evening.');
+ if(!n0)fail('Number is blank. Use the routine\u2019s place in the running order, like 1, 2, 3.');
+ if(!Number.isSafeInteger(n)||n<1)fail('Number should be a whole number like 1, 2 or 14.');
+ if(!r)fail('Routine is blank.');
+ if(isBreak(r)){result.push({s,n,r:'Intermission',brk:true});return}
+ let who=[d,...many.split(';')].map(x=>x.trim()).filter(Boolean);
+ if(!who.length)fail('Dancer is blank.');if(!c)fail('Costume is blank.');
+ if(!['','yes','no'].includes(o=o.toLowerCase()))fail('Override should be blank, yes or no.');
+ if(id&&who.length>1)fail('Leave ID blank when a row lists several dancers.');
+ start=to24(start);end=to24(end);for(let t of [start,end])if(t&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(t))fail('Use a time like 6:30 PM or 18:30.');
+ if(start&&end&&mins(start)>=mins(end))fail('End must be after start.');
+ let act=key([s,n]);if(acts.has(act)&&acts.get(act)!==key([r,start,end]))fail('Every row for #'+n+' needs the same routine name and times.');acts.set(act,key([r,start,end]));
+ for(let dn of who){
+  let k=id||dn.toLowerCase(),whoKey=key([s,k]),uid=key([s,k,n]);
+  if(seen.has(uid))fail('Duplicate entry for '+dn+' in #'+n);
+  if(id&&names.has(whoKey)&&names.get(whoKey)!==dn)fail('ID '+id+' is used for both '+names.get(whoKey)+' and '+dn+'. Spell one dancer\u2019s name the same way in every row, or give different dancers different IDs.');
+  seen.add(uid);names.set(whoKey,dn);result.push({s,id,d:dn,n,r,c,a,notes,start,end,o,who:whoKey,uid})
+ }
+ });
+ if(!result.some(x=>!x.brk))throw Error('Add at least one dancer.');
+ return result.sort((x,y)=>x.s.localeCompare(y.s)||x.n-y.n||(x.brk?1:0)-(y.brk?1:0)||(x.d||'').localeCompare(y.d||''))
+}
+function to24(t){let m=/^(\d{1,2}):([0-5]\d)\s*([ap])\.?\s*m?\.?$/i.exec(t);if(!m)return t;let h=+m[1];if(h<1||h>12)return t;h=h%12+(m[3].toLowerCase()==='p'?12:0);return String(h).padStart(2,'0')+':'+m[2]}
+function fmt(t){if(!t)return '';let [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')}
+function mins(t){let [h,m]=t.split(':');return +h*60+ +m}
+const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+function analyze(p){
+ let all=parse(p.raw),list=all.filter(x=>!x.brk),breaks=new Map,prev=new Map,orders=new Map;
+ for(let x of all)if(x.brk){if(!breaks.has(x.s))breaks.set(x.s,[]);breaks.get(x.s).push(x.n)}
+ for(let x of list){
+ let order=orders.get(x.s)||[];if(order.at(-1)!==x.n)order.push(x.n);orders.set(x.s,order);
+ x.pos=order.length;let last=prev.get(x.who);prev.set(x.who,x);
+ x.first=!last;x.note=last?'':'First costume in this show';x.quick=false;x.change=false;
+ if(!last)continue;
+ let delta=last.end&&x.start?mins(x.start)-mins(last.end):null,gap=x.pos-last.pos-1,across=(breaks.get(x.s)||[]).some(b=>b>=last.n&&b<x.n);
+ x.gap=gap;x.across=across;
+ x.change=x.o==='yes'||(x.o!=='no'&&(!same(x.c,last.c)||!same(x.a,last.a)));
+ x.quick=x.change&&(p.mode==='gap'?!across&&gap<=p.limit:delta!==null&&delta<p.limit);
+ x.note='From #'+last.n+' '+last.r+': '+(gap===0?'back-to-back':gap+' '+(gap===1?'routine':'routines')+' in between')+(across?', across intermission':'')+(delta===null?'':delta<0?', overlaps by '+(-delta)+' min':', '+delta+' min');
+ x.unknown=x.change&&delta===null&&p.mode==='time'&&!across;x.warning=delta!==null&&delta<0;
+ if(!x.change)x.note+=x.o==='no'?' · change skipped':' · same costume';
+ }
+ list.breaks=breaks;
+ return list
+}
+const views=['Costume tags','Quick changes','Packing lists','Crew sheet','Line-up'];
+function cueLabel(x){return x.warning?'Schedule conflict':x.unknown?'Check timing':x.quick?(x.gap===0?'Quick change · back-to-back':'Quick change'):x.change?'Costume change':x.first?'First costume':'No change'}
+function tag(x){
+ return '<section><div class=row><h3>'+esc(x.d)+'</h3><em>#'+x.n+' · '+esc(x.r)+'</em></div><div class=muted>'+esc(project.name)+' · '+esc(x.s)+(x.start?' '+fmt(x.start):'')+(x.id?' · ID '+esc(x.id):'')+'</div><b>'+esc(project.cost)+' · '+esc(x.c)+'</b>'+esc(project.acc)+' · '+esc(x.a||'—')+(x.notes?'<br>Notes · '+esc(x.notes):'')+'</section><div class="cue '+(x.quick||x.warning||x.unknown?'rush':'')+'"><small>'+cueLabel(x)+'</small><br>'+esc(x.note)+'</div>'
+}
+function snapshots(){return rows.map(x=>[x.uid,tag(x),x.s+' · '+x.d+(x.id?' ('+x.id+')':'')+' #'+x.n+' '+x.r])}
+const draftKey='recital-ribbon.v1';let rev=0,clash=false,kept=false;
+function stored(){try{return JSON.parse(localStorage.getItem(draftKey))}catch{return null}}
+// The recital, its settings and the printed-tag history are kept in this browser after every change, so closing the page loses nothing.
+function keep(){try{let cur=stored();if(cur&&typeof cur==='object'&&(cur.rev||0)!==rev){clash=true;return}rev++;localStorage.setItem(draftKey,JSON.stringify({project,dirty,rev}));kept=true;clash=false}catch{kept=false}}
+function restore(){let d=stored();if(!d||typeof d!=='object')return false;rev=d.rev||0;if(d.project)try{validate(d.project);project=d.project;dirty=d.dirty===true;kept=true;return true}catch{}return false}
+function synced(value){let d;try{d=JSON.parse(value)}catch{return}if(!d||typeof d!=='object'||!d.project)return;try{validate(d.project)}catch{return}if(el('editor').open)el('editor').close();project=d.project;dirty=d.dirty===true;rev=d.rev||0;clash=false;kept=true;refresh();el('notice').textContent='Updated with changes made in another tab.'}
+window.addEventListener?.('storage',ev=>{if(ev.key===draftKey&&ev.newValue)synced(ev.newValue)});
+function noticeText(){return clash?'Another tab changed this recital, so this tab’s last change wasn’t kept in the browser. Reload this page to pick up the latest.':kept&&(dirty||!project.sample)?'Your recital is kept in this browser. Use Save file to keep a copy.':''}
+function baseline(){
+ if(!confirm('Remember every tag, in every show, as printed? Later, Only revised tags will show just the ones that changed since now.'))return;
+ project.base=snapshots();dirty=true;keep();el('changed').checked=false;render();el('notice').textContent=noticeText()
+}
+function refresh(){
+ rows=analyze(project);
+ el('shows').innerHTML='<option value="">All shows</option>'+[...new Set(rows.map(x=>x.s))].map(s=>'<option>'+esc(s)+'</option>').join('');
+ el('filter').value='';el('changed').checked=false;tab=0;render()
+}
+function render(){
+ let p=project,show=el('shows').value,query=el('filter').value.toLowerCase().trim(),list=rows.filter(x=>!show||x.s===show);
+ let quick=list.filter(x=>x.quick||x.warning||x.unknown).length;
+ el('badge').textContent=(p.sample?'Example · ':'')+'Dance recital organizer   /   Revision '+p.rev+(dirty?' · Unsaved':'');
+ el('title').textContent=p.name;
+ el('stats').textContent=new Set(list.map(x=>x.who)).size+' dancers   ·   '+new Set(list.map(x=>key([x.s,x.n]))).size+' routines   ·   '+list.length+' tags  ';
+ el('alerts').textContent=quick+' changes to review';
+ el('tabs').innerHTML=views.map((v,i)=>'<button aria-pressed="'+(tab===i)+'" class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('');
+ el('heading').textContent=views[tab];
+ el('paper').textContent='@page{size:'+el('size').value+';margin:12mm}';
+ el('mark').hidden=el('changed').parentNode.hidden=tab!==0;
+ el('changed').disabled=!p.base.length;
+ let only=tab===0&&el('changed').checked,base=new Map(p.base),now=new Map(snapshots()),old=p.base.filter(([id,html])=>now.get(id)!==html);
+ el('notice').textContent='';
+ if(only&&old.length){let det=document.createElement('details');det.innerHTML='<summary>Discard '+old.length+' previous tags across all shows</summary>'+old.map(x=>esc(x[2])).join('<br>');el('notice').append(det)}
+ list=list.filter(x=>(x.d+' '+x.id).toLowerCase().includes(query)&&(!only||base.get(x.uid)!==now.get(x.uid)));
+ let output=[];
+ if(tab===2){
+ let groups=new Map;
+ for(let x of list){if(!groups.has(x.who))groups.set(x.who,[]);groups.get(x.who).push(x)}
+ for(let g of groups.values()){
+ let x=g[0];output.push('<section><h3>'+esc(x.d)+'</h3><span class=muted>'+esc(x.s)+(x.id?' · ID '+esc(x.id):'')+' · '+esc(p.name)+'</span>'+g.map(y=>'<b>□ #'+y.n+' '+esc(y.r)+(y.start?' · '+fmt(y.start):'')+'</b>'+esc(y.c)+(y.a?' · '+esc(y.a):'')+(y.notes?' · '+esc(y.notes):'')).join('')+'</section>')
+ }
+ }else if(tab===4){
+ let acts=[];for(let x of list){let g=acts.at(-1);if(g&&g[0].s===x.s&&g[0].n===x.n)g.push(x);else acts.push([x])}
+ acts.forEach((g,j)=>{let x=g[0],nx=acts[j+1]&&acts[j+1][0].s===x.s?acts[j+1][0]:null,brk=(rows.breaks.get(x.s)||[]).includes(x.n);
+ output.push('<section><h3>#'+x.n+' '+esc(x.r)+'</h3><span class=muted>'+esc(x.s)+(x.start?' · '+fmt(x.start):'')+' · '+g.length+(g.length===1?' dancer':' dancers')+'</span>'+g.map(y=>'<b>□ '+esc(y.d)+(y.quick?' · coming from a quick change':'')+'</b>'+(y.notes?esc(y.notes):'')).join('')+(nx?'<div class=muted>Next up: #'+nx.n+' '+esc(nx.r)+'</div>':'')+(brk?'<div class=muted>Intermission after this routine</div>':'')+'</section>')})
+ }else{
+ if(tab===1)list=list.filter(x=>x.quick||x.warning||x.unknown);
+ if(tab===3)list=list.filter(x=>x.change||x.warning);
+ output=list.map(x=>tab===3?'<section><small>'+esc(x.s)+' · #'+x.n+(x.start?' · '+fmt(x.start):'')+' · '+cueLabel(x)+'</small><b>□ '+esc(x.d)+(x.id?' ('+esc(x.id)+')':'')+' · '+esc(x.r)+'</b>'+esc(x.note)+'<br>'+esc([x.c,x.a,x.notes].filter(Boolean).join(' + '))+'</section>':now.get(x.uid))
+ }
+ el('count').textContent=output.length+' shown · Revision '+p.rev;
+ el('summary').textContent=p.name+' · '+views[tab]+' · Rev '+p.rev;
+ el('cards').innerHTML=output.map(v=>'<article>'+v+'<div class=muted style="padding:5px 18px;text-align:right;font-size:11px">Recital Ribbon · Rev '+p.rev+'</div></article>').join('')||'<p>No matching '+views[tab].toLowerCase()+'.</p>';
+ el('printBtn').disabled=!output.length
+}
+let starting=false;
+function newShow(){
+ if(dirty&&!confirm('Start a new recital? Applying the new roster will replace unsaved changes.'))return;
+ edit();starting=true;el('showName').value='';el('roster').value=header+'\n';el('showName').focus()
+}
+function edit(){
+ starting=false;
+ for(let id of ['mode','limit','cost','acc'])el(id).value=project[id];
+ el('showName').value=project.name;el('roster').value=project.raw;el('err').textContent='';el('editor').showModal()
+}
+function validate(p){
+ if(!p||typeof p.raw!=='string'||![p.name,p.cost,p.acc].every(x=>typeof x==='string'&&x.trim())||!['time','gap'].includes(p.mode)||!Number.isInteger(p.limit)||p.limit<0||p.limit>999||!Number.isSafeInteger(p.rev)||p.rev<1||!Array.isArray(p.base)||!p.base.every(a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string')))throw Error('Check the project format, headings, recital name and limit.');
+ analyze(p)
+}
+function applyEdit(){
+ try{
+ let p={...project,rev:project.rev+1,name:el('showName').value.trim(),raw:el('roster').value,mode:el('mode').value,limit:el('limit').valueAsNumber,cost:el('cost').value.trim(),acc:el('acc').value.trim()};
+ if(starting){p.base=[];p.rev=1}p.sample=p.raw.trim()===demo;validate(p);project=p;dirty=true;keep();refresh();el('editor').close();el('notice').textContent=noticeText()
+ }catch(e){el('err').textContent=e.message}
+}
+function download(name,value){
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([value],{type:'application/octet-stream'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function save(){download('Recital-Ribbon-v'+project.rev+'.json',key(project));dirty=false;keep();render();el('notice').textContent='Check Downloads for your project file before closing.'}
+el('openFile').onchange=async function(){
+ try{let p=JSON.parse(await this.files[0].text());validate(p);if(dirty&&!confirm('Replace unsaved changes?'))return;project=p;dirty=false;keep();refresh();el('notice').textContent=noticeText()}catch(e){alert(e.message)}finally{this.value=''}
+};
+el('csv').onchange=async function(){try{el('roster').value=await this.files[0].text()}finally{this.value=''}};
+for(let id of ['filter','shows','size','changed'])el(id).oninput=render;
+window.onbeforeunload=e=>{if(dirty||el('editor').open){e.preventDefault();e.returnValue=true}};
+let resumed=restore();
+refresh()
+if(resumed&&(dirty||!project.sample))el('notice').textContent='Picked up where you left off. '+noticeText()
+</script></html>
+<script>// Added only to the hosted, installable versions. The offline downloads don't include it.
+;(()=>{
+const APP={"slug": "recital-ribbon", "title": "Recital Ribbon", "salt": "recital-ribbon:69a2015e003ea7e3", "hash": "0944ebb7fe1a84d7be2362a93051fec0c22358cb50f81a71bb482dd097653318"},KEY=APP.slug+'.unlocked'
+// SHA-256 written out so the check also works where crypto.subtle isn't available.
+function sha256(text){
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]
+ const bytes=[...new TextEncoder().encode(text)],bits=bytes.length*8
+ bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0)
+ for(let i=7;i>=0;i--)bytes.push(i>3?0:(bits>>>(i*8))&255)
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
+ const r=(x,n)=>(x>>>n)|(x<<(32-n))
+ for(let o=0;o<bytes.length;o+=64){
+  const w=new Array(64)
+  for(let i=0;i<16;i++)w[i]=(bytes[o+i*4]<<24)|(bytes[o+i*4+1]<<16)|(bytes[o+i*4+2]<<8)|bytes[o+i*4+3]
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let [a,b,c,d,e,f,g,k]=h
+  for(let i=0;i<64;i++){const t1=(k+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;k=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+  h=h.map((v,i)=>(v+[a,b,c,d,e,f,g,k][i])|0)
+ }
+ return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')
+}
+const norm=code=>String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')
+const matches=code=>sha256(APP.salt+norm(code))===APP.hash
+const unlocked=()=>{try{return localStorage.getItem(KEY)===APP.hash}catch{return false}}
+function gate(){
+ const d=document.createElement('dialog');d.id='pwa-unlock'
+ d.innerHTML='<form novalidate><h2>'+APP.title+'</h2><p>Enter the unlock code from your Quick-Start guide. You only need to do this once on this device.</p><label for=pwa-code>Unlock code</label><input id=pwa-code autocomplete=off autocapitalize=characters spellcheck=false inputmode=text placeholder="ABCD-1234"><p class=pwa-err role=alert></p><button>Unlock</button><p class=pwa-small>The code is in the Quick-Start PDF that came with your Etsy download.</p></form>'
+ document.body.append(d)
+ d.addEventListener('cancel',e=>e.preventDefault())
+ const form=d.querySelector('form'),input=d.querySelector('input'),err=d.querySelector('.pwa-err')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!matches(input.value)){err.textContent='That code doesn’t match. Check it against your Quick-Start guide and try again.';return}
+  try{localStorage.setItem(KEY,APP.hash)}catch{}
+  d.close();d.remove()
+ }
+ d.showModal();input.focus()
+ return d
+}
+if(!unlocked())gate()
+// Offline after the first visit, and ask the browser to keep this app's saved work.
+if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})
+window.pwaUnlock={sha256,norm,matches,unlocked,gate}
+})()
+</script>
