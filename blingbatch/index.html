@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#de2068"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BlingBatch"><style>/* Added only to the hosted, installable versions. */
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#de2068"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BlingBatch"><script data-pwa>try{if(localStorage.getItem("blingbatch.unlocked")!=="fce506ba371ca01a7554af4dd4583026cad692204415bf58f47ffd7545ed51e9")document.documentElement.classList.add("pwa-locked")}catch(e){document.documentElement.classList.add("pwa-locked")}</script><style>/* Added only to the hosted, installable versions. */
+/* Until the right code is entered, nothing of the app shows or can be tapped. */
+.pwa-locked body{background:#de2068!important}
+.pwa-locked body *{visibility:hidden!important}
+.pwa-locked #pwa-unlock,.pwa-locked #pwa-unlock *{visibility:visible!important}
 #pwa-unlock{border:0;border-radius:18px;padding:26px;max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#1d1d24;background:#fff;box-shadow:0 20px 60px #0004}
 #pwa-unlock::backdrop{background:#de2068}
 #pwa-unlock h2{margin:0 0 8px;font-size:24px}
@@ -1281,24 +1285,36 @@ function sha256(text){
 const norm=code=>String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')
 const matches=code=>sha256(APP.salt+norm(code))===APP.hash
 const unlocked=()=>{try{return localStorage.getItem(KEY)===APP.hash}catch{return false}}
+const root=document.documentElement
 function gate(){
+ root.classList.add('pwa-locked')
  const d=document.createElement('dialog');d.id='pwa-unlock'
  d.innerHTML='<form novalidate><h2>'+APP.title+'</h2><p>Enter the unlock code from your Quick-Start guide. You only need to do this once on this device.</p><label for=pwa-code>Unlock code</label><input id=pwa-code autocomplete=off autocapitalize=characters spellcheck=false inputmode=text placeholder="ABCD-1234"><p class=pwa-err role=alert></p><button>Unlock</button><p class=pwa-small>The code is in the Quick-Start PDF that came with your Etsy download.</p></form>'
  document.body.append(d)
+ // Phones let the back button or gesture close a dialog even when it's told not to,
+ // so whenever the screen closes without the right code it simply opens again.
+ let done=false
  d.addEventListener('cancel',e=>e.preventDefault())
+ d.addEventListener('close',()=>{if(!done)setTimeout(()=>{if(!done&&!d.open)d.showModal()},0)})
  const form=d.querySelector('form'),input=d.querySelector('input'),err=d.querySelector('.pwa-err')
  form.onsubmit=e=>{
   e.preventDefault()
   if(!matches(input.value)){err.textContent='That code doesn’t match. Check it against your Quick-Start guide and try again.';return}
   try{localStorage.setItem(KEY,APP.hash)}catch{}
-  d.close();d.remove()
+  done=true;d.close();d.remove();root.classList.remove('pwa-locked')
  }
  d.showModal();input.focus()
  return d
 }
 if(!unlocked())gate()
 // Offline after the first visit, and ask the browser to keep this app's saved work.
-if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{})
+// When a newer version has been downloaded, reload once so it shows straight away.
+if(navigator.serviceWorker){
+ const updating=!!navigator.serviceWorker.controller
+ let reloaded=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating&&!reloaded){reloaded=true;location.reload()}})
+ navigator.serviceWorker.register('sw.js').catch(()=>{})
+}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})
 window.pwaUnlock={sha256,norm,matches,unlocked,gate}
 })()
