@@ -1056,7 +1056,7 @@ function tint(){
  let c=garment.getContext('2d',{willReadFrequently:true});c.drawImage(proofImage,0,0);
  if(s.shirt==='#1b1b1e')return;
  const frame=c.getImageData(0,0,1254,1254),d=frame.data,rgb=s.shirt.slice(1).match(/../g).map(a=>parseInt(a,16));
- for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let k=Math.min(1.16,.29+.68*Math.pow(d[i]/24,.45));for(let j=0;j<3;j++)d[i+j]=rgb[j]*k+Math.max(0,d[i]-32)*.46}
+ for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let v=d[i],k=Math.min(1.16,.29+.68*Math.pow(v/24,.45)),h=Math.max(0,v-32)*.46;for(let j=0;j<3;j++)d[i+j]=rgb[j]*k+h}
  c.putImageData(frame,0,0)
 }
 function artwork(c,g,spark=true){
