@@ -1,0 +1,486 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; worker-src 'self'; manifest-src 'self'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f6b6b"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Got Report"><script data-pwa>try{if(localStorage.getItem("got-report.unlocked")!=="f6929e376a1c7ce8e22308b27d235bb93d3c2eb082b53c610cd8b6e3bb15f00d")document.documentElement.classList.add("pwa-locked")}catch(e){document.documentElement.classList.add("pwa-locked")}</script><style>/* Added only to the hosted, installable versions. */
+/* Until the right code is entered, nothing of the app shows or can be tapped. */
+.pwa-locked body{background:#0f6b6b!important}
+.pwa-locked body *{visibility:hidden!important}
+.pwa-locked #pwa-unlock,.pwa-locked #pwa-unlock *{visibility:visible!important}
+#pwa-unlock{border:0;border-radius:18px;padding:26px;max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#1d1d24;background:#fff;box-shadow:0 20px 60px #0004}
+#pwa-unlock::backdrop{background:#0f6b6b}
+#pwa-unlock h2{margin:0 0 8px;font-size:24px}
+#pwa-unlock p{margin:0 0 14px}
+#pwa-unlock label{display:block;font-weight:600;margin-bottom:6px}
+#pwa-unlock input{display:block;width:100%;box-sizing:border-box;font:600 22px/1.2 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;padding:12px 14px;border:2px solid #c9c9d3;border-radius:12px;min-height:52px}
+#pwa-unlock button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#0f6b6b;color:#ffffff;font:700 18px system-ui,sans-serif;margin-bottom:14px}
+#pwa-unlock .pwa-err{color:#b3261e;min-height:1.5em;margin:8px 0}
+#pwa-unlock .pwa-small{font-size:14px;color:#5b5b66;margin:0}
+@media (pointer:coarse){
+ button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea{min-height:44px}
+ input,select,textarea{font-size:16px!important}
+ input[type=checkbox],input[type=radio]{min-width:22px;min-height:22px}
+}
+</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>Got Report · Nurse report sheet builder</title>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}
+:root{--ink:#221c2b;--soft:#6a6375;--line:#e3dfe8;--bg:#f7f5f9;--card:#fff;--accent:#5b2a86;--on:#fff;--tint:#f0e8f8;--focus:#c2570c}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,textarea{border:1px solid #cfc9d6;background:#fff;border-radius:10px;padding:9px 13px;max-width:100%}
+button{cursor:pointer;font-weight:600;font-size:15px}button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:not(.primary):not(:disabled):hover{background:var(--tint)}}
+.primary{background:var(--accent);color:var(--on);border-color:transparent}.quiet{border-color:transparent;background:transparent;color:var(--accent);padding:6px 8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,(100% - 1380px)/2)}
+header .logo{height:38px;margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.5px}header .logo svg{height:36px;width:auto}
+main{max-width:1380px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.4px}h2{font-size:17px;margin:0 0 10px;letter-spacing:-.2px}h3{font-size:15px;margin:14px 0 4px}
+p{margin:0 0 10px}.soft{color:var(--soft);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1 1 130px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}label .soft{font-weight:400}label.tick{display:flex;gap:9px;align-items:flex-start;font-weight:500;font-size:15px;margin:10px 0}label.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.field{flex:1 1 120px;min-width:0}.field select,.field input{width:100%}
+textarea{width:100%;min-height:190px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;white-space:pre;overflow:auto}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.choices button{padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:1.2;min-height:62px;overflow:hidden}.choices button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--tint)}.choices svg{width:100%;height:34px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.tabs button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;color:var(--soft);white-space:nowrap}.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.note{border-radius:12px;padding:11px 14px;margin:0 0 12px;font-size:14.5px;background:#fff6e5;border:1px solid #f0d8a8;color:#5c3c05;white-space:pre-line}.note.bad{background:#fdecea;border-color:#f3bdb7;color:#8c1d13}.note.ok{background:#e9f6ec;border-color:#b9dfc3;color:#17532a}
+dialog{border:0;border-radius:18px;padding:22px;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;color:inherit}dialog::backdrop{background:#1b142699}
+dialog .actions{display:flex;gap:10px;margin-top:16px}dialog .actions button{flex:1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f1a27;color:#fff;border-radius:12px;padding:11px 18px;font-size:15px;max-width:calc(100vw - 30px);z-index:20}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--soft)}
+footer{max-width:1380px;margin:0 auto;padding:0 18px 30px;color:var(--soft);font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+@media screen and (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px;gap:4px}button,select{min-height:44px}input,select,textarea{font-size:16px!important}header{padding:10px 12px;gap:7px}header .logo{width:100%;margin:0}header button{flex:1;padding:8px 6px}.card{padding:15px}}
+.clash{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:#fff6e5;border:1px solid #e0b860;color:#5c3c05;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:30;box-shadow:0 6px 24px #0003;width:max-content;max-width:calc(100vw - 20px)}.jump{display:none}@media screen and (max-width:900px){.jump.on{display:block;position:fixed;right:14px;bottom:14px;z-index:15;box-shadow:0 4px 16px #0004}.toast{bottom:74px}}
+@media print{.jump{display:none!important}body{background:#fff;color:#000}header,footer,dialog,.toast,.screen{display:none!important}main{display:block;padding:0;max-width:none}.card{border:0;padding:0;margin:0}}
+:root{--accent:#0f6b6b;--tint:#e4f2f1;--bg:#f2f7f6;--line:#d8e5e3;--soft:#55686a;--ink:#122a2b}
+#presets{grid-template-columns:repeat(2,minmax(0,1fr))}#presets button{min-height:46px;font-size:14px}
+textarea.short{min-height:0;font:inherit;white-space:pre-wrap}.field select{width:100%}
+.part{display:flex;align-items:center;border-top:1px solid var(--line);gap:0}.part:first-child{margin-top:12px}.part .tick{flex:1;margin:7px 0;min-width:0;font-size:14.5px}.part.off .tick{color:var(--soft)}.part .quiet{padding:6px 9px}
+.colors{grid-template-columns:repeat(6,1fr)}.colors button{min-height:44px;padding:4px}.colors span{width:26px;height:26px;border-radius:50%}
+#paperView{background:#dfe9e7;border-radius:10px;padding:14px}#paperView:empty{display:none}#paperView svg{display:block;width:100%;height:auto;max-height:calc(100vh - 200px)}
+.tabs:empty{display:none}.note{white-space:normal}.note button{margin:8px 8px 0 0}
+@media screen and (min-width:901px){main>div:nth-child(2){position:sticky;top:14px}}
+@media screen and (max-width:900px){#paperView{padding:6px}#paperView svg{max-height:none}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 32 40" aria-hidden="true"><g fill="none" stroke="#0f6b6b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="26" height="31" rx="4"/><path d="M11 3h10v7H11zM9 18h14M9 24h14M9 30h8"/></g></svg>Got Report?</div><button onclick="fresh()">New</button><button onclick="$('openInput').click()">Open</button><input hidden type="file" id="openInput" accept=".json,.gotreport,application/json" onchange="openFile(this)"><button onclick="saveFile()">Save</button><button onclick="$('help').showModal()">Help</button><button class="primary" id="exportBtn" onclick="savePdf()">Download PDF</button></header>
+<main>
+<div class="screen" id="controls">
+ <section class="card"><h2>1. Start with your unit</h2><div class="choices" id="presets"></div></section>
+ <section class="card"><h2>2. Your shift and paper</h2>
+  <div class="row"><div class="field"><label for="per">On each side</label><select id="per"></select></div><div class="field"><label for="back">On the back</label><select id="back"></select></div></div>
+  <div class="row"><div class="field"><label for="start">Shift starts</label><select id="start"></select></div><div class="field"><label for="hours">Shift length</label><select id="hours"><option value="8">8 hours</option><option value="10">10 hours</option><option value="12">12 hours</option></select></div><div class="field"><label for="clock">Clock</label><select id="clock"><option value="12">7a, 7p</option><option value="24">0700, 1900</option></select></div></div>
+  <div class="row"><div class="field"><label for="paper">Paper</label><select id="paper"></select></div><div class="field"><label for="turn">Direction</label><select id="turn"><option value="tall">Tall</option><option value="wide">Wide</option></select></div></div>
+  <label class="tick"><input type="checkbox" id="punch"><span>Leave room for binder holes</span></label>
+ </section>
+ <section class="card"><h2>3. What goes in each box</h2>
+  <label for="idline">Top line for each patient</label><textarea id="idline" class="short" rows="2"></textarea>
+  <div id="sections"></div><button style="margin-top:10px" onclick="edit(-1)">Add a section</button>
+ </section>
+ <section class="card"><h2>4. Top and bottom of the page</h2>
+  <label for="title">Title <span class="soft">optional</span></label><input id="title" maxlength="60" style="width:100%" placeholder="Night shift">
+  <label for="head">Blanks at the top</label><textarea id="head" class="short" rows="2"></textarea>
+  <label for="footer">Reminder at the bottom</label><textarea id="footer" class="short" rows="2" maxlength="160"></textarea>
+ </section>
+ <section class="card"><h2>5. Look</h2><div class="choices colors" id="colors"></div>
+  <label class="tick"><input type="checkbox" id="each"><span>A different color for each patient</span></label>
+  <label class="tick"><input type="checkbox" id="ink"><span>Save ink, with no shaded parts</span></label>
+  <label class="tick"><input type="checkbox" id="numbers"><span>Number the patients</span></label>
+  <label class="tick"><input type="checkbox" id="ruled"><span>Draw lines in the writing spaces</span></label>
+  <label for="label">Printed words</label><select id="label"><option value="s">Small, for more writing room</option><option value="m">Regular</option><option value="l">Large</option></select>
+ </section>
+</div>
+<div>
+ <div id="messages" class="screen" role="status"></div>
+ <section class="card screen"><div class="tabs" role="tablist" id="sides"></div><div id="paperView"></div><p class="soft" id="fits" style="margin:12px 0 0"></p></section>
+</div>
+</main>
+<footer class="screen"><span id="kept"></span><span class="soft">Makes blank sheets only. Please don’t type patient information here.</span></footer>
+<div class="toast screen" id="toast" role="status" hidden></div>
+<dialog id="help"><h1>How it works</h1>
+<p>Pick your unit, then turn sections on or off, move them, and change any word. The sheet rearranges itself to leave as much room to write as it can.</p>
+<h3>Printing</h3><p>Choose <b>Download PDF</b>, open the file and print it at <b>100%</b> or <b>actual size</b>. If there’s a back, choose two-sided printing and flip on the long edge for tall sheets, or the short edge for wide ones.</p>
+<h3>If it doesn’t fit</h3><p>The app won’t make a sheet with lines too close together to write on. Turn off a section, or put fewer patients on a side.</p>
+<h3>Keeping your sheet</h3><p>Use <b>Save</b> to keep a copy of your design. You can open it later, or share it with a coworker who also has the app.</p>
+<h3>Privacy</h3><p>This makes blank paper forms. Write patient details by hand after you print, and never type them into this app. Follow your workplace’s rules for paper with patient information on it, and shred it when you’re done.</p>
+<h3>Please note</h3><p>These sheets are for your own notes. They aren’t part of the medical record, and they don’t give medical advice.</p>
+<div class="actions"><button class="primary" onclick="$('help').close()">Close</button></div></dialog>
+<dialog id="editor"><h1 id="editTitle">Edit section</h1><label for="e-title">Heading</label><input id="e-title" maxlength="50" style="width:100%"><label for="e-type">Kind</label><select id="e-type" style="width:100%" onchange="typeChanged()"></select><p class="soft" id="e-hint" style="margin-top:6px"></p>
+<div id="e-itemsBox"><label for="e-items">Words <span class="soft">one on each line</span></label><textarea id="e-items" style="min-height:150px"></textarea></div><div id="e-sizeBox"><label for="e-size">Size</label><select id="e-size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></div>
+<div class="actions"><button id="e-delete" onclick="deleteSection()">Delete</button><button onclick="$('editor').close()">Cancel</button><button class="primary" onclick="saveSection()">Done</button></div></dialog>
+<script>'use strict';
+// The few helpers an app needs when it doesn't make cut files.
+const Kit={inch:25.4,num:n=>+n.toFixed(2),safe:s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fileName:s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _.-]+/g,'').trim().replace(/\s+/g,'-').slice(0,60)||'design'}
+
+// Saving, opening, downloads and small messages, shared by the apps. Each app supplies APP and check().
+const $=id=>document.getElementById(id),esc=Kit.safe
+let dirty=false,rev=0,clash=false,kept=null,toastTimer
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,4200)}
+function download(name,body,type='application/octet-stream'){const a=document.createElement('a');a.href=URL.createObjectURL(body instanceof Blob?body:new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function stored(){try{return JSON.parse(localStorage.getItem(APP.key))}catch{return null}}
+// The project is kept in this browser after every change, so closing the page loses nothing.
+// If another tab has changed it since, nothing is overwritten until the person picks a version.
+function keep(force){const cur=stored();if(!force&&cur&&(cur.rev||0)!==rev){clash=true;banner();return}
+ const next=(cur&&cur.rev||rev)+1;try{localStorage.setItem(APP.key,JSON.stringify({state,dirty,rev:next}));rev=next;kept=true}catch{kept=false}clash=false;banner()}
+function banner(){if(!document.body)return;let b=$('clash');if(!b){if(!clash)return;b=document.createElement('div');b.id='clash';b.className='clash screen';document.body.append(b)}b.hidden=!clash
+ if(clash)b.innerHTML='<span>This project was changed in another tab.</span><button onclick="keep(true);draw()">Keep this one</button><button onclick="takeOther()">Use the other</button>'}
+function takeOther(){const d=stored();if(!d)return;try{state=check(d.state);dirty=d.dirty===true;rev=d.rev||0;clash=false;banner();loaded()}catch{}}
+function restore(){const d=stored();if(!d||typeof d!=='object')return false;rev=d.rev||0;try{state=check(d.state);dirty=d.dirty===true;kept=true;return true}catch{return false}}
+function status(){return clash?'Not kept yet. This project was changed in another tab.':kept===null?'Your work is kept in this browser as you go.':kept?'Kept in this browser. Save a file to have your own copy.':'This browser couldn’t keep a copy, so save a file before you close this page.'}
+function changed(){dirty=true;keep();draw()}
+function saveFile(){download(Kit.fileName(state.name||APP.name)+'.'+APP.ext,JSON.stringify({app:APP.id,...state}));dirty=false;keep();toast('Saved. Look in your Downloads.');draw()}
+async function openFile(input){try{const p=JSON.parse(await input.files[0].text());if(p.app!==APP.id)throw Error('That isn’t a '+APP.name+' project file.');const next=check(p);if(dirty&&!confirm('Open this project and replace what’s here now?'))return;const old=state;state=next;try{loaded()}catch{state=old;loaded();throw Error('This project file is damaged or from a newer version.')}dirty=false;keep(true);draw();toast('Project opened.')}catch(e){alert(e instanceof SyntaxError?'That file couldn’t be read. Choose a project file saved from '+APP.name+'.':e.message)}finally{input.value=''}}
+window.addEventListener?.('storage',e=>{if(e.key!==APP.key||!e.newValue)return;if(dirty){clash=true;banner();draw()}else takeOther()})
+// Show the kept project, or start fresh if it can't be read.
+function begin(start){restore();try{loaded()}catch{state=start();dirty=false;loaded()}}
+// On a phone the result sits below the controls, so a button jumps to it.
+function jumpButton(id,text){
+ if(!window.IntersectionObserver)return;const b=document.createElement('button'),to=$(id),notes=$('messages'),bad=()=>notes.querySelector('.bad'),name=()=>{b.textContent=bad()?'See what to fix':text}
+ b.className='jump primary screen';b.onclick=()=>(bad()?notes:to).scrollIntoView({behavior:'smooth',block:'start'});document.body.append(b);name();new MutationObserver(name).observe(notes,{childList:true})
+ new IntersectionObserver(e=>b.classList.toggle('on',!e.at(-1).isIntersecting&&e.at(-1).boundingClientRect.top>0)).observe(to)
+}
+// Fill a box without disturbing the one being typed in.
+function setField(id,v){const n=$(id);if(document.activeElement!==n)n.value=v}
+
+// Width of each letter in Helvetica, in thousandths of the text size, for the 224 printable Windows-1252 codes from 32.
+const WIDTHS={"regular": "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 350 556 350 222 556 333 1000 556 556 333 1000 667 333 1000 350 611 350 350 222 222 333 333 350 556 1000 333 1000 500 333 944 350 500 667 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500", "bold": "278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 350 556 350 278 556 500 1000 556 556 333 1000 667 333 1000 350 611 350 350 278 278 500 500 350 556 1000 333 1000 556 333 944 350 500 667 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556"}
+
+// Lays out one report sheet as lines, boxes and words, in points (72 to the inch), y pointing down.
+// The screen picture and the PDF are both drawn from the same list, so what you see is what prints.
+const W1252='€\u0000‚ƒ„…†‡ˆ‰Š‹Œ\u0000Ž\u0000\u0000‘’“”•–—˜™š›œ\u0000žŸ'
+const codeOf=c=>{const n=c.codePointAt(0);if(n<128||(n>159&&n<256))return n;const i=W1252.indexOf(c);return i>=0?128+i:0}
+const WIDE=Object.fromEntries(Object.entries(WIDTHS).map(([k,v])=>[k,v.split(' ').map(Number)]))
+const wordWidth=(s,size,bold)=>{let n=0;for(const c of s)n+=WIDE[bold?'bold':'regular'][(codeOf(c)||63)-32]||0;return n*size/1000}
+const PAPERS={letter:['Letter, 8.5 × 11 in',612,792],a4:['A4',595.28,841.89]}
+const COLORS={teal:['Teal','#0f6b6b','#dcefee'],navy:['Navy','#23406e','#e1e8f3'],plum:['Plum','#6d3b72','#f0e4f1'],rose:['Rose','#a23e5b','#f9e3e9'],forest:['Forest','#35663b','#e2efe1'],slate:['Gray','#3d4650','#e8ebee']}
+// One soft color for each patient, light enough to write on
+const PATIENT=[['#1f6f8b','#dff0f6'],['#a5533a','#fbe8e0'],['#4f7a38','#e7f1de'],['#7a4b94','#efe5f5'],['#97731a','#f8efd2'],['#a33d68','#f9e2eb'],['#3b5aa0','#e2e8f6'],['#3a7f6d','#dcf1ea'],['#8a5a2b','#f3e8da'],['#5d6470','#e9ebee'],['#8f3f3f','#f6e2e2'],['#5b6f1e','#eef2d8']]
+const TYPES={blanks:'Short blanks',lines:'Writing lines',rows:'A line for each word',checks:'Check boxes',tasks:'To-do list',table:'Small table',columns:'List with column headings',hours:'Hour-by-hour grid',labs:'Lab diagrams'}
+const SIZES={s:[2,1],m:[3,2],l:[5,4]}
+const LONG=/name|allerg|diagnos|reason|complaint|provider|doctor|^MD$|contact|guardian|history|address|surgery|procedure|precaution|delivery/i
+const rangeOf=(h,n,clock)=>Array.from({length:n},(_,i)=>{const x=(h+i)%24;return clock==='24'?String(x).padStart(2,'0')+'00':(x%12||12)+(x<12?'a':'p')})
+// ---------- drawing list
+class Page{
+ constructor(w,h){this.w=w;this.h=h;this.items=[]}
+ box(x,y,w,h,o={}){this.items.push({t:'box',x,y,w,h,...o})}
+ line(x1,y1,x2,y2,o={}){this.items.push({t:'line',x1,y1,x2,y2,color:'#8b939c',lw:.5,...o})}
+ text(x,y,s,size,o={}){if(!s)return;const w=wordWidth(s,size,o.bold),at=o.align==='center'?x-w/2:o.align==='right'?x-w:x;this.items.push({t:'text',x:at,y,s,size,w,color:'#1b2026',...o})}
+}
+// ---------- how much room each kind of section needs, and how it is drawn
+function flow(items,w,ls,blank){
+ // Short blanks and check boxes run along a line and wrap, like words
+ const rows=[];let row=[],used=0
+ for(const s of items){const need=Math.min(w,blank(s));if(row.length&&used+need>w+.01){rows.push(row);row=[];used=0}row.push({s,need});used+=need}
+ if(row.length)rows.push(row);return rows
+}
+// Check boxes line up in even columns when that takes no more rows than wrapping them
+function checkRows(items,w,ls){
+ const wrap=flow(items,w,ls,checkNeed(ls)),most=Math.max(...items.map(checkNeed(ls))),n=Math.max(1,Math.floor((w+4)/most))
+ for(let k=Math.min(items.length,n);k>=1;k--)if(Math.ceil(items.length/k)<=wrap.length)return Array.from({length:Math.ceil(items.length/k)},(_,r)=>items.slice(r*k,r*k+k).map((s,i)=>({s,x:i*Math.min(w/k,most*1.7)})))
+ return wrap.map(r=>{let x=0;return r.map(q=>{const at=x;x+=q.need;return {s:q.s,x:at}})})
+}
+const blankNeed=ls=>s=>wordWidth(s,ls)+(LONG.test(s)?74:30)+9,checkNeed=ls=>s=>ls+wordWidth(s,ls)+13
+const labelWidth=(items,ls)=>Math.max(0,...items.map(s=>wordWidth(s,ls)))+6
+const KIND={
+ blanks:{need:(s,w,rh,ls)=>w<Math.max(...s.items.map(blankNeed(ls)).map(n=>n-20))?Infinity:flow(s.items,w,ls,blankNeed(ls)).length*rh,grow:()=>.5,
+  draw(p,s,x,y,w,h,rh,ls,c){const rows=flow(s.items,w,ls,blankNeed(ls)),step=h/rows.length;rows.forEach((r,i)=>{const base=y+step*(i+1)-3.2,left=w-r.reduce((n,q)=>n+q.need,0),share=r.reduce((n,q)=>n+(LONG.test(q.s)?2.4:1),0);let at=x;r.forEach(q=>{const wide=q.need+left*(LONG.test(q.s)?2.4:1)/share,l=wordWidth(q.s,ls);p.text(at,base,q.s,ls,{color:'#3b434c'});p.line(at+l+3,base+1.2,at+wide-6,base+1.2);at+=wide})})}},
+ lines:{need:(s,w,rh)=>w<54?Infinity:SIZES[s.size][0]*rh,grow:s=>SIZES[s.size][1]*2,
+  draw(p,s,x,y,w,h,rh,ls,c,o){const n=Math.max(1,Math.floor(h/rh+.02)),step=h/n;if(o.ruled)for(let i=1;i<=n;i++)p.line(x,y+step*i-2,x+w,y+step*i-2,{color:'#8f98a1'})}},
+ rows:{need:(s,w,rh,ls)=>w<labelWidth(s.items,ls)+46?Infinity:s.items.length*rh,grow:()=>1.4,
+  draw(p,s,x,y,w,h,rh,ls){const step=h/s.items.length;s.items.forEach((t,i)=>{const base=y+step*(i+1)-3.2;p.text(x,base,t,ls,{color:'#3b434c'});p.line(x+wordWidth(t,ls)+4,base+1.2,x+w,base+1.2)})}},
+ checks:{need:(s,w,rh,ls)=>w<Math.max(...s.items.map(checkNeed(ls)))-9?Infinity:checkRows(s.items,w,ls).length*Math.max(12,ls+5),grow:()=>.25,
+  draw(p,s,x,y,w,h,rh,ls){const rows=checkRows(s.items,w,ls),step=Math.min(h/rows.length,Math.max(12,ls+5)*1.6),b=ls+.6;rows.forEach((r,i)=>{const mid=y+step*(i+.5);for(const q of r){p.box(x+q.x,mid-b/2,b,b,{line:'#69727c',lw:.6});p.text(x+q.x+b+3,mid+ls*.36,q.s,ls)}})}},
+ tasks:{need:(s,w,rh)=>w<54?Infinity:SIZES[s.size][0]*rh,grow:s=>SIZES[s.size][1]*1.6,
+  draw(p,s,x,y,w,h,rh,ls){const n=Math.max(1,Math.floor(h/rh+.02)),step=h/n,b=Math.min(ls+1.4,step*.6);for(let i=1;i<=n;i++){const base=y+step*i-2;p.box(x,base-b-.6,b,b,{line:'#69727c',lw:.6});p.line(x+b+4,base,x+w,base,{color:'#8f98a1'})}}},
+ table:{need:(s,w,rh,ls)=>w<labelWidth(s.items,ls)+66?Infinity:(s.items.length+.8)*rh*.92,grow:()=>1.2,
+  draw(p,s,x,y,w,h,rh,ls,c){const lw=labelWidth(s.items,ls),n=Math.max(2,Math.min(s.size==='s'?4:s.size==='l'?12:7,Math.floor((w-lw)/30))),cw=(w-lw)/n,step=h/(s.items.length+.8),top=step*.8;p.box(x,y,w,h-1.5,{line:'#7c858e'});p.box(x,y,w,top,{fill:c.fill,line:'#7c858e'});p.text(x+3,y+top/2+ls*.36,'Time',ls,{color:'#3b434c'});for(let i=0;i<n;i++)p.line(x+lw+cw*i,y,x+lw+cw*i,y+h-1.5,{color:'#7c858e'})
+   s.items.forEach((t,i)=>{const yy=y+top+(h-1.5-top)*i/s.items.length,sh=(h-1.5-top)/s.items.length;if(i)p.line(x,yy,x+w,yy,{color:'#8f98a1'});p.text(x+3,yy+sh/2+ls*.36,t,ls)})}},
+ columns:{need:(s,w,rh,ls)=>w<s.items.reduce((n,t)=>n+Math.max(30,wordWidth(t,ls)+8),0)?Infinity:(SIZES[s.size][0]+.8)*rh*.95,grow:s=>SIZES[s.size][1]*1.4,
+  draw(p,s,x,y,w,h,rh,ls,c){const base=s.items.map(t=>Math.max(30,wordWidth(t,ls)+8)*(LONG.test(t)||/drug|med|drip|order|test/i.test(t)?1.7:1)),k=w/base.reduce((a,b)=>a+b,0),n=Math.max(1,Math.round(h/(rh*.95)-.8)),step=(h-1.5)/(n+.8),top=step*.8;p.box(x,y,w,h-1.5,{line:'#7c858e'});p.box(x,y,w,top,{fill:c.fill,line:'#7c858e'});let at=x;s.items.forEach((t,i)=>{if(i)p.line(at,y,at,y+h-1.5,{color:'#7c858e'});p.text(at+3,y+top/2+ls*.36,t,ls,{color:'#3b434c'});at+=base[i]*k});for(let i=1;i<n;i++)p.line(x,y+top+step*i,x+w,y+top+step*i,{color:'#8f98a1'})}},
+ hours:{wide:true,need:(s,w,rh,ls,o)=>w<labelWidth(s.items,ls)+o.hours.length*27?Infinity:(s.items.length*.92+.75)*rh,grow:()=>.9,
+  draw(p,s,x,y,w,h,rh,ls,c,o){const lw=labelWidth(s.items,ls),cw=(w-lw)/o.hours.length,step=(h-1.5)/(s.items.length+.8),top=step*.8,hs=Math.min(ls,Math.max(5.6,cw/wordWidth('10p',1)*.86));p.box(x,y,w,h-1.5,{line:'#7c858e'});p.box(x,y,w,top,{fill:c.fill,line:'#7c858e'});o.hours.forEach((t,i)=>{p.line(x+lw+cw*i,y,x+lw+cw*i,y+h-1.5,{color:'#8f98a1'});p.text(x+lw+cw*(i+.5),y+top/2+hs*.36,t,Math.min(hs,cw/wordWidth(t,1)*.9),{align:'center',color:'#3b434c'})});s.items.forEach((t,i)=>{const yy=y+top+step*i;if(i)p.line(x,yy,x+w,yy,{color:'#8f98a1'});p.text(x+3,yy+step/2+ls*.36,t,ls)})}},
+ labs:{need:(s,w,rh,ls)=>{const n=labsIn(s).length,across=Math.max(1,Math.min(n,Math.floor(w/88)));return w<84?Infinity:Math.ceil(n/across)*48},grow:()=>.5,
+  draw(p,s,x,y,w,h,rh,ls){const list=labsIn(s),across=Math.max(1,Math.min(list.length,Math.floor(w/88))),down=Math.ceil(list.length/across),cw=w/across,ch=h/down;list.forEach((k,i)=>bone(p,k,x+cw*(i%across)+3,y+ch*Math.floor(i/across)+2,cw-6,Math.min(ch-5,66),Math.max(5.8,ls-1.2)))}}
+}
+const labsIn=s=>{const l=s.items.map(t=>t.toUpperCase().trim()).filter(t=>['BMP','CBC','COAGS','LIVER'].includes(t));return l.length?l:['BMP','CBC']}
+// The lab diagrams used on paper report sheets, with a small label in each space
+function bone(p,kind,x,y,w,h,ls){
+ const o={color:'#69727c',lw:.7},m=y+h/2,T=(a,b,s,al='center')=>p.text(x+w*a,y+h*b,s,ls,{align:al,color:'#7b848d'})
+ if(kind==='BMP'){const e=x+w*.74;p.line(x,m,e,m,o);p.line(x+w*.25,y,x+w*.25,y+h,o);p.line(x+w*.5,y,x+w*.5,y+h,o);p.line(e,m,x+w*.92,y,o);p.line(e,m,x+w*.92,y+h,o);T(.125,.14,'Na');T(.375,.14,'Cl');T(.62,.14,'BUN');T(.125,.98,'K');T(.375,.98,'CO2');T(.62,.98,'Cr');T(1,.56,'Glu','right')}
+ else if(kind==='CBC'){const a=x+w*.3,b=x+w*.7;p.line(a,m,b,m,o);p.line(x+w*.1,y,a,m,o);p.line(x+w*.1,y+h,a,m,o);p.line(b,m,x+w*.9,y,o);p.line(b,m,x+w*.9,y+h,o);T(0,.56,'WBC','left');T(.5,.14,'Hgb');T(.5,.98,'Hct');T(1,.56,'Plt','right')}
+ else if(kind==='COAGS'){const c=x+w*.5;p.line(c,m,c,y+h,o);p.line(c,m,x+w*.16,y,o);p.line(c,m,x+w*.84,y,o);T(.5,.14,'PT');T(.12,.8,'PTT','left');T(.88,.8,'INR','right')}
+ else{const c=x+w*.5;p.line(x+w*.14,y,x+w*.86,y+h,o);p.line(x+w*.14,y+h,x+w*.86,y,o);p.line(c,y,c,y+h,o);T(.36,.14,'AST');T(.64,.14,'ALT');T(.0,.56,'T bili','left');T(1,.56,'Alk ph','right');T(.36,.98,'Alb');T(.64,.98,'TP')}
+}
+// ---------- one patient's box
+const PAD=4,GAP=4
+const titleRoom=(s,ls)=>s.title?ls+5:2
+// A long heading is printed a little smaller to stay inside its box
+const titleSize=(s,w,ls)=>Math.min(ls+.2,(w-PAD*2)/Math.max(.01,wordWidth(s.title,1,true)))
+const full=(s,w,rh,ls,o)=>s.title&&titleSize(s,w,ls)<5.8?Infinity:KIND[s.type].need(s,w-PAD*2,rh,ls,o)+titleRoom(s,ls)+PAD
+// Split sections into side by side columns, keeping their order, so the tallest column is as short as it can be
+function columns(list,w,rh,ls,o){
+ let best=null
+ for(let c=1;c<=Math.min(5,list.length);c++){
+  const cw=(w-GAP*(c-1))/c,need=list.map(s=>full(s,cw,rh,ls,o));if(need.some(n=>n===Infinity))continue
+  const n=list.length,sum=(a,b)=>need.slice(a,b).reduce((x,y)=>x+y,0)+GAP*(b-a-1),memo=new Map
+  const go=(from,left)=>{if(left===1)return {h:sum(from,n),cuts:[n]};const k=from+'|'+left;if(memo.has(k))return memo.get(k);let m=null;for(let to=from+1;to<=n-left+1;to++){const rest=go(to,left-1),h=Math.max(sum(from,to),rest.h);if(!m||h<m.h)m={h,cuts:[to,...rest.cuts]}}memo.set(k,m);return m}
+  const r=go(0,c);if(!best||r.h<best.h-.5)best={h:r.h,c,cw,need,cuts:r.cuts}
+ }
+ return best
+}
+function planCell(s,w,h,rh,o){
+ const ls=o.ls,bands=[];let run=[]
+ if(s.id.length&&Math.max(...s.id.map(blankNeed(ls)).map(n=>n-20))>w-PAD*2-15)return {need:Infinity}
+ const id=s.id.length?flow(s.id,w-PAD*2-(o.numbers?15:0),ls,blankNeed(ls)).length*rh+3:o.numbers?rh:0
+ for(const q of s.sections){if(KIND[q.type].wide){if(run.length){bands.push(run);run=[]}bands.push([q])}else run.push(q)}
+ if(run.length)bands.push(run)
+ const got=bands.map(b=>columns(b,w-PAD*2,rh,ls,o));if(got.some(g=>!g))return {need:Infinity,bands,got,id}
+ return {need:id+got.reduce((n,g)=>n+g.h+GAP,0)+PAD,bands,got,id}
+}
+function drawCell(p,s,x,y,w,h,rh,o,n){
+ const c=o.colors?{line:PATIENT[n%PATIENT.length][0],fill:PATIENT[n%PATIENT.length][1]}:{line:o.accent,fill:o.tint},plain={line:c.line,fill:o.ink?null:c.fill},m=planCell(s,w,h,rh,o),ls=o.ls
+ if(m.id){p.box(x,y,w,m.id,{fill:plain.fill});let left=x+PAD;if(o.numbers){const r=Math.min(7.4,Math.min(m.id,rh)/2-1.5);p.box(x+3,y+2,r*2,r*2,{fill:o.ink?null:c.line,line:c.line,round:r});p.text(x+3+r,y+2+r+ls*.36,String(n+1),ls+.6,{bold:true,align:'center',color:o.ink?c.line:'#ffffff'});left+=15}
+  if(s.id.length)KIND.blanks.draw(p,{items:s.id},left,y+1,x+w-PAD-left,m.id-3,rh,ls,plain)}
+ const spare=h-m.need,weight=m.bands.map(b=>b.reduce((t,q)=>t+KIND[q.type].grow(q),0)/ (KIND[b[0].type].wide?1:Math.max(1,b.length/2))),all=weight.reduce((a,b)=>a+b,0)||1;let at=y+m.id+GAP
+ m.bands.forEach((band,bi)=>{const g=m.got[bi],bh=g.h+spare*weight[bi]/all;let from=0
+  g.cuts.forEach((to,ci)=>{const list=band.slice(from,to),need=g.need.slice(from,to),extra=bh-need.reduce((a,b)=>a+b,0)-GAP*(list.length-1),gw=list.map(q=>KIND[q.type].grow(q)),gt=gw.reduce((a,b)=>a+b,0)||1,cx=x+PAD+ci*(g.cw+GAP);let cy=at
+   list.forEach((q,i)=>{const sh=need[i]+extra*gw[i]/gt,t=titleRoom(q,ls);p.box(cx,cy,g.cw,sh,{line:'#c9ced4',lw:.5});if(q.title){if(plain.fill)p.box(cx,cy,g.cw,ls+3.6,{fill:plain.fill});p.text(cx+PAD,cy+ls+.4,q.title,titleSize(q,g.cw,ls),{bold:true,color:c.line})}
+    KIND[q.type].draw(p,q,cx+PAD,cy+t,g.cw-PAD*2,sh-t-PAD+1,rh,ls,plain,o);cy+=sh+GAP});from=to})
+  at+=bh+GAP})
+ p.box(x,y,w,h,{line:c.line,lw:1})
+}
+// ---------- whole pages
+const LABELS={s:6.4,m:7.2,l:8.2}
+// quick only answers whether the sheet fits, for trying out changes
+function sheetFor(s,quick){
+ const [,pw,ph]=PAPERS[s.paper],W=s.turn==='wide'?ph:pw,H=s.turn==='wide'?pw:ph,ls=LABELS[s.label],m=22,holes=s.punch&&s.turn!=='wide'?20:0,topPunch=s.punch&&s.turn==='wide'?20:0,[,accent,tint]=COLORS[s.color]
+ const o={ls,ink:s.ink,accent,tint,colors:s.each,ruled:s.ruled,numbers:s.numbers,hours:rangeOf(s.start,s.hours,s.clock)},sections=s.sections.filter(q=>q.on&&(q.items.length||['lines','tasks','labs'].includes(q.type))),cell={id:s.idline,sections}
+ let left=m+holes
+ const page=()=>new Page(W,H),w=W-m*2-holes,foot=s.footer?11:0
+ function top(p,extra){
+  let y=m+topPunch;if(!s.title&&!s.head.length)return y
+  const tw=s.title?wordWidth(s.title,11,true)+12:0,room=w-tw,rows=s.head.length?flow(s.head,room,ls,blankNeed(ls)).length:1,h=Math.max(18,rows*17);if(s.title)p.text(left,y+13,s.title,11,{bold:true,color:accent})
+  if(s.head.length)KIND.blanks.draw(p,{items:s.head},left+tw,y,room,h,17,ls,{});return y+h+5}
+ const end=p=>{if(s.footer)p.text(left+w/2,H-m+3,s.footer,6.6,{align:'center',color:'#5b6570'});return p}
+ const probe=page(),y0=top(probe),area=H-m-foot-y0,G=6
+ // Try every way of arranging the boxes, and keep the one that leaves the most room to write
+ let best=null
+ const shapes=[];for(let c=1;c<=Math.min(6,s.per);c++){const r=Math.ceil(s.per/c);if(c*r-s.per<=(s.per>4?1:0))shapes.push([c,r])}
+ for(const [c,r] of shapes){const cw=(w-G*(c-1))/c,ch=(area-G*(r-1))/r
+  if(planCell(cell,cw,ch,13,o).need>ch+.01)continue
+  if(quick)return {pages:[]}
+  let lo=0,hi=22;while(lo<hi){const k=Math.ceil((lo+hi)/2);if(planCell(cell,cw,ch,13+k/2,o).need<=ch+.01)lo=k;else hi=k-1}
+  const rh=13+lo/2;if(!best||rh>best.rh+.01||(rh===best.rh&&Math.abs(Math.log(cw/ch/1.3))<Math.abs(Math.log(best.cw/best.ch/1.3))))best={c,r,cw,ch,rh}}
+ if(!best)return {pages:[],problem:true}
+ const draw=(from=0)=>{const p=page(),y=top(p);for(let i=0;i<s.per;i++)drawCell(p,cell,left+(i%best.c)*(best.cw+G),y+Math.floor(i/best.c)*(best.ch+G),best.cw,best.ch,best.rh,o,from+i)
+  if(best.c*best.r>s.per){const x=left+(best.c-1)*(best.cw+G),yy=y+(best.r-1)*(best.ch+G);p.box(x,yy,best.cw,best.ch,{line:accent,lw:1});p.text(x+PAD,yy+ls+4,'Notes',ls+.6,{bold:true,color:accent});for(let k=yy+ls+8+best.rh;k<yy+best.ch-3;k+=best.rh)p.line(x+PAD,k,x+best.cw-PAD,k,{color:'#8f98a1'})}
+  return end(p)}
+ const pages=[draw()];left=m // binder holes land on the other edge of the back
+ if(s.back==='same')pages.push(draw(s.per))
+ if(s.back==='notes'){const p=page(),y=top(p),h=H-m-foot-y;p.text(left,y+9,'Notes',9,{bold:true,color:accent});for(let yy=y+34;yy<=y+h;yy+=20)p.line(left,yy,left+w,yy,{color:'#8f98a1'});pages.push(end(p))}
+ if(s.back==='hours'){
+  const p=page(),y=top(p),h=H-m-foot-y,lw=30,cw=(w-lw)/s.per,head=26,step=(h-head)/o.hours.length
+  p.box(left,y,w,h,{line:accent,lw:1})
+  for(let i=0;i<s.per;i++){const c=s.each?PATIENT[i%PATIENT.length]:[accent,tint],x=left+lw+cw*i;p.box(x,y,cw,head,{fill:s.ink?null:c[1]});if(s.numbers)p.text(x+4,y+head-9,String(i+1),9,{bold:true,color:c[0]});p.text(x+(s.numbers?wordWidth(String(i+1),9,true)+8:4),y+head-9,'Room',ls,{color:'#3b434c'});p.line(x,y,x,y+h,{color:'#7c858e'})}
+  o.hours.forEach((t,i)=>{const yy=y+head+step*i;p.line(left,yy,left+w,yy,{color:'#7c858e'});p.line(left+lw,yy+step/2,left+w,yy+step/2,{color:'#bcc3c9'});p.text(left+lw/2,yy+step/2+3,t,Math.min(9,26/wordWidth('1200',1)),{bold:true,align:'center',color:accent})})
+  pages.push(end(p))}
+ return {pages,rh:best.rh,across:best.c,down:best.r,W,H}
+}
+// ---------- pictures and files
+function svgOf(p){
+ const n=Kit.num,q=p.items.map(i=>i.t==='box'?`<rect x="${n(i.x)}" y="${n(i.y)}" width="${n(i.w)}" height="${n(i.h)}" ${i.round?`rx="${n(i.round)}"`:''} fill="${i.fill||'none'}" ${i.line?`stroke="${i.line}" stroke-width="${i.lw||.5}"`:''}/>`:i.t==='line'?`<path d="M${n(i.x1)} ${n(i.y1)}L${n(i.x2)} ${n(i.y2)}" stroke="${i.color}" stroke-width="${i.lw}"/>`:`<text x="${n(i.x)}" y="${n(i.y)}" font-size="${n(i.size)}" ${i.bold?'font-weight="700"':''} fill="${i.color}" textLength="${n(i.w)}" lengthAdjust="spacingAndGlyphs">${Kit.safe(i.s)}</text>`).join('')
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(p.w)} ${n(p.h)}" font-family="Helvetica,Arial,'Liberation Sans',sans-serif" role="img" aria-label="Your report sheet"><rect width="${n(p.w)}" height="${n(p.h)}" fill="#fff"/>${q}</svg>`
+}
+const rgb=c=>[1,3,5].map(i=>+(parseInt(c.slice(i,i+2),16)/255).toFixed(3)).join(' ')
+function pdfOf(pages,title){
+ const n=v=>+v.toFixed(2),esc=s=>{let o='';for(const c of s){const k=codeOf(c)||63;o+=k===40||k===41||k===92?'\\'+String.fromCharCode(k):k<128?String.fromCharCode(k):'\\'+k.toString(8).padStart(3,'0')}return o}
+ const round=i=>{const r=i.round,k=r*.5523,x=i.x+r,y=i.y+r;return `${n(x+r)} ${n(y)} m ${n(x+r)} ${n(y+k)} ${n(x+k)} ${n(y+r)} ${n(x)} ${n(y+r)} c ${n(x-k)} ${n(y+r)} ${n(x-r)} ${n(y+k)} ${n(x-r)} ${n(y)} c ${n(x-r)} ${n(y-k)} ${n(x-k)} ${n(y-r)} ${n(x)} ${n(y-r)} c ${n(x+k)} ${n(y-r)} ${n(x+r)} ${n(y-k)} ${n(x+r)} ${n(y)} c h`}
+ const body=p=>`1 0 0 -1 0 ${n(p.h)} cm\n`+p.items.map(i=>i.t==='box'?`${i.fill?rgb(i.fill)+' rg ':''}${i.line?rgb(i.line)+' RG '+(i.lw||.5)+' w ':''}${i.round?round(i):`${n(i.x)} ${n(i.y)} ${n(i.w)} ${n(i.h)} re`} ${i.fill&&i.line?'B':i.fill?'f':i.line?'S':'n'}`:i.t==='line'?`${rgb(i.color)} RG ${i.lw} w ${n(i.x1)} ${n(i.y1)} m ${n(i.x2)} ${n(i.y2)} l S`:`BT ${rgb(i.color)} rg /${i.bold?'B':'R'} ${n(i.size)} Tf 1 0 0 -1 ${n(i.x)} ${n(i.y)} Tm (${esc(i.s)}) Tj ET`).join('\n')
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>5+i*2+' 0 R').join(' ')}] >>`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>']
+ pages.forEach((p,i)=>{const c=body(p);objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(p.w)} ${n(p.h)}] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents ${6+i*2} 0 R >>`,`<< /Length ${c.length} >>\nstream\n${c}\nendstream`)})
+ objs.push(`<< /Title (${esc(title)}) /Producer (Got Report) >>`)
+ let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const at=[];objs.forEach((o,i)=>{at.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`})
+ const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+at.map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${x}\n%%EOF\n`
+ return Uint8Array.from(out,c=>c.charCodeAt(0))
+}
+
+// Starting points for different units. Every word can be changed in the app.
+const S=(title,type,items='',size='m')=>({title,type,items:items?items.split('|'):[],size,on:true})
+const off=s=>({...s,on:false})
+const SECTIONS={
+ history:()=>S('Admit dx and history','lines','','m'),
+ systems:()=>S('Assessment','rows','Neuro|CV|Resp|GI|GU|Skin'),
+ vitals:()=>S('Vitals','table','BP|HR|RR|Temp|SpO2'),
+ care:()=>S('Diet, activity, O2','blanks','Diet|Activity|O2|Pain|Glucose'),
+ labs:()=>S('Labs','labs','BMP|CBC'),
+ more:()=>S('Other labs','blanks','Mg|Phos|Ca|INR|PTT|Trop|Lactate|A1c'),
+ access:()=>S('Lines and fluids','rows','IV 1|IV 2|Fluids'),
+ tubes:()=>S('Tubes and drains','checks','Foley|NG|Drain|Chest tube|Ostomy'),
+ safety:()=>S('Precautions','checks','Fall risk|NPO|Isolation|Tele|Skin risk|Restraints'),
+ sugar:()=>S('Glucose and insulin','table','Glucose|Insulin','s'),
+ io:()=>S('I&O','blanks','In|Out|Last BM|Weight'),
+ hours:()=>S('Hour by hour','hours','Meds|Vitals|Turn|Tasks'),
+ tasks:()=>S('To do','tasks','','m'),
+ plan:()=>S('Plan and discharge','lines','','s'),
+ tests:()=>S('Tests and procedures','lines','','s'),
+ family:()=>S('Family and contacts','lines','','s'),
+ sbar:()=>S('SBAR','rows','Situation|Background|Assessment|Recommendation')
+}
+const pickS=(on,rest=[])=>[...on.map(k=>typeof k==='string'?SECTIONS[k]():k),...rest.map(k=>off(typeof k==='string'?SECTIONS[k]():k))]
+const ID='Room|Name|Age|Sex|Code|Allergies|MD',MORE=['tubes','sugar','io','more','tests','plan','family','hours','sbar']
+const shortHx=()=>S('Admit dx and history','lines','','s'),fewTasks=()=>S('To do','tasks','','s'),oneLine=()=>S('Lines','rows','IV|Fluids')
+const PRESETS={
+ medsurg:['Med-Surg, 4 patients',{per:4,back:'hours',idline:ID,sections:()=>pickS([shortHx(),'systems','care',S('Vitals','table','BP|HR|RR|Temp|SpO2','s'),oneLine(),'labs','safety',fewTasks()],MORE)}],
+ medsurg5:['Med-Surg, 5 patients',{per:5,back:'hours',turn:'wide',idline:ID,sections:()=>pickS([shortHx(),'systems',S('Diet, activity, O2','blanks','Diet|Activity|O2|Glucose'),S('Vitals','table','BP, HR|RR, SpO2|Temp','s'),oneLine(),S('Precautions','checks','Fall|NPO|Isolation|Tele'),fewTasks()],['labs',...MORE])}],
+ medsurg6:['Med-Surg, 6 patients',{per:6,back:'hours',turn:'wide',idline:ID,sections:()=>pickS([shortHx(),'systems',S('Vitals','table','BP, HR|RR, SpO2|Temp','s'),S('Lines and care','blanks','IV|Diet|O2|Glucose'),fewTasks()],['labs','safety',...MORE])}],
+ tele:['Telemetry, step-down',{per:3,back:'hours',idline:ID,sections:()=>pickS(['history',S('Cardiac','blanks','Rhythm|Rate|EF|Pulses'),S('Assessment','rows','Neuro|Resp|GI|GU|Skin'),S('Vitals','table','BP|HR|RR|Temp|SpO2','l'),'labs',S('Other labs','blanks','Trop|BNP|Mg|INR'),S('Lines and O2','rows','IV 1|IV 2|O2|Diet'),S('Drips','columns','Drug|Rate','s'),'tasks'],['safety',...MORE])}],
+ icu:['ICU, 1 patient',{per:1,back:'notes',idline:ID+'|Admit date|Weight',sections:()=>pickS([S('Admit dx and history','lines','','s'),S('Neuro','blanks','GCS|Pupils|RASS|CAM|ICP|Sedation'),S('Cardiac','blanks','Rhythm|MAP goal|CVP|Pulses|Pacer'),S('Respiratory','blanks','Mode|FiO2|PEEP|Rate|TV|ETT size|At cm'),S('ABGs','columns','Time|pH|CO2|O2|HCO3','s'),S('GI and GU','blanks','Diet|Tube feed|Last BM|UOP'),S('Skin and wounds','lines','','s'),S('Lines','rows','Central|Arterial|IV 1|IV 2'),S('Tubes and drains','checks','Foley|OG or NG|Chest tube|Drain|Rectal tube'),'labs',S('Other labs','blanks','Mg|Phos|iCa|Lactate|INR|PTT|Trop'),S('Drips','columns','Drug|Dose|Rate|Titrate','m'),S('Glucose and insulin','table','Glucose|Insulin','s'),'tests',S('Hour by hour','hours','HR and rhythm|BP and MAP|RR and SpO2|Temp|Drips|Intake|Output|Turn, oral care|Meds'),S('Goals and questions for rounds','tasks','','s')],['family','safety','plan'])}],
+ icu2:['ICU, 2 patients',{per:2,back:'notes',idline:ID,sections:()=>pickS([S('Admit dx and history','lines','','s'),S('Neuro','blanks','GCS|Pupils|RASS'),S('Cardiac','blanks','Rhythm|MAP goal|Pulses'),S('Respiratory','blanks','Mode|FiO2|PEEP|Rate|TV'),S('GI, GU and skin','lines','','s'),S('Lines','rows','Central|Arterial|IV'),'labs',S('Drips','columns','Drug|Dose|Rate','s'),S('Hour by hour','hours','HR, BP|RR, SpO2|Drips|I&O|Turn, meds'),fewTasks()],['tests','sugar','family','safety','tubes','plan'])}],
+ er:['Emergency',{per:6,back:'same',turn:'wide',idline:'Room|Name|Age|Sex|ESI|Allergies|Arrived',sections:()=>pickS([S('Chief complaint and history','lines','','s'),S('Orders','checks','Labs|IV|EKG|X-ray|CT|UA'),S('Vitals','table','BP, HR|RR, SpO2|Temp, pain','s'),S('Meds given','lines','','s'),S('Dispo','checks','Home|Admit|Transfer|Report called'),fewTasks()],['labs','systems','safety','family'])}],
+ mombaby:['Mother and baby',{per:3,back:'hours',idline:'Room|Mother’s name|Age|G/P|Blood type|Allergies|MD',sections:()=>pickS([S('Delivery','blanks','Date|Time|Type|QBL|Anesthesia'),S('Mother','rows','Fundus|Lochia|Incision|Voiding|Legs|Pain'),S('Mother’s labs and vaccines','checks','Rh neg|Rubella|Tdap|Flu|GBS|H&H'),S('Baby','blanks','Name|Sex|GA|Weight|Apgars|Loss %'),S('Baby vitals','blanks','Temp|HR|RR|Glucose'),S('Feeding','checks','Breast|Bottle|Pumping|Lactation'),S('Baby checks','checks','Hearing|CCHD|Newborn screen|Bili|Hep B|Vitamin K|Circ|Bath'),S('Feeds and diapers','columns','Time|Fed|Wet|Stool','l'),S('Before discharge','tasks','','s')],['labs','family','hours','plan'])}],
+ labor:['Labor and delivery',{per:2,back:'notes',idline:'Room|Name|Age|G/P|GA|Allergies|MD',sections:()=>pickS([S('History and plan','lines','','s'),S('Prenatal labs','blanks','Blood type|GBS|Rubella|Hgb|Plt|Hep B'),S('Cervical exams','columns','Time|Dilation|Effaced|Station','m'),S('Membranes','blanks','Ruptured at|Color'),S('Drips','columns','Drug|Rate|Time','s'),S('Pain relief','checks','None|IV meds|Epidural|Nitrous'),S('Delivery','blanks','Time|Type|Weight|Apgars|QBL|Repair'),S('Hour by hour','hours','BP, temp|FHR|Contractions|Oxytocin|Position'),fewTasks()],['labs','family'])}],
+ peds:['Pediatrics',{per:4,back:'hours',idline:'Room|Name|Age|Weight kg|Code|Allergies|MD',sections:()=>pickS([shortHx(),'systems',S('Vitals','table','BP|HR|RR|Temp|SpO2','s'),S('Family','blanks','Guardian|Phone'),S('Feeding and diapers','blanks','Diet|Last fed|Wet|Stool'),oneLine(),'labs',fewTasks()],['safety','io','tests','plan','hours'])}],
+ nicu:['NICU',{per:2,back:'hours',idline:'Bed|Name|GA at birth|Corrected GA|DOL|Birth weight|Weight today',sections:()=>pickS([shortHx(),S('Vitals','blanks','HR|RR|Temp|BP'),S('Respiratory','blanks','Support|FiO2|Flow|Rate'),S('Events','table','Apnea|Brady|Desat','s'),S('Feeds','blanks','Type|Volume|Every|Route|Residual'),S('Temperature support','checks','Isolette|Warmer|Open crib|Swaddled'),S('Lines','rows','PIV|PICC|UVC, UAC'),'labs',S('Other labs','blanks','Bili|Gas|Hct'),S('Care times','hours','Feed|Temp|Diaper|Turn|Meds'),'tasks'],[S('Family','lines','','s'),'tests','plan'])}],
+ aide:['CNA, tech',{per:8,back:'same',idline:'Room|Name|Code|Diet',sections:()=>pickS([S('Transfers','checks','Independent|1 assist|2 assist|Lift|Walker|Chair'),S('Care','checks','Bath|Oral care|Shave|Linens|Turn|Toilet'),S('Vitals','table','BP|HR, RR|Temp|SpO2','s'),S('Meals and BM','blanks','B %|L %|D %|BM'),S('Notes','lines','','s')],['tasks','safety','hours'])}],
+ longterm:['Long-term care',{per:8,back:'same',idline:'Room|Name|Code|Allergies',sections:()=>pickS([S('Today','checks','Meds|Treatment|Glucose|Vitals|Weight|Charting'),S('Notes','lines','','m')],['tasks','safety','care'])}],
+ student:['Nursing student',{per:1,back:'notes',idline:'Room|Name|Age|Sex|Code|Allergies|MD|Admit date',sections:()=>pickS(['history',S('Pathophysiology','lines','','m'),S('Assessment','rows','Neuro|CV|Resp|GI|GU|Skin|Mobility|Pain'),'vitals','labs',S('Other labs','blanks','Mg|Phos|Ca|INR|PTT|Trop|Lactate|A1c'),S('Medications','columns','Drug|Dose and time|Why|Check first|Side effects','l'),S('Nursing diagnoses','tasks','','m'),S('Goals for today','tasks','','s'),S('Teaching','lines','','s'),S('Questions for my instructor','lines','','s')],['access','safety','care','tests','plan','family','hours'])}],
+ charge:['Charge nurse',{per:12,back:'same',turn:'wide',idline:'Room|Nurse',sections:()=>pickS([S('','checks','Admit|Discharge|Transfer|Isolation|Fall risk|1:1 sitter'),S('Notes','lines','','s')],['tasks','safety'])}],
+ simple:['Simple SBAR, 6 patients',{per:6,back:'notes',idline:'Room|Name|Age|Code|Allergies|MD',sections:()=>pickS(['sbar',S('Notes','lines','','m'),'tasks'],['history','labs','safety','care','systems','access','vitals','hours'])}]
+}
+// Sheets with hours printed on them come in a day and a night version
+const hasHours=s=>s.back==='hours'||s.sections.some(q=>q.on&&q.type==='hours')
+
+// Got Report: build a report sheet for your unit, then print it and write on it by hand.
+const APP={id:'gotreport',name:'Got Report',key:'gotreport.v1',ext:'gotreport'}
+const HEAD=['Date','Shift','Unit','Charge nurse','Phone'],FOOTER='Shred after your shift. Holds private patient information once it is filled in.'
+const PER=[1,2,3,4,5,6,7,8,9,10,11,12],BACKS={none:'Nothing',same:'More patients',hours:'Hour-by-hour chart for everyone',notes:'Lined notes'}
+const blank=()=>({v:1,name:'',preset:'medsurg',paper:'letter',turn:'tall',per:4,back:'hours',start:7,hours:12,clock:'12',title:'',head:[...HEAD],footer:FOOTER,idline:[],sections:[],color:'teal',each:false,ink:false,ruled:true,numbers:true,punch:false,label:'m'})
+function fromPreset(k,keepLook){const [name,p]=PRESETS[k],s={...blank(),...(keepLook||{}),name,preset:k,per:p.per,back:p.back,turn:p.turn||'tall',idline:p.idline.split('|'),sections:p.sections()};return s}
+let state=fromPreset('medsurg'),sheet={pages:[]},side=0,editing=-1
+function check(p){
+ const s=blank(),bad=()=>{throw Error('This project file is damaged or from a newer version.')},words=(a,n,m)=>{if(!Array.isArray(a)||a.length>n||a.some(x=>typeof x!=='string'||x.length>m))bad();return [...a]}
+ if(!p||typeof p!=='object')bad()
+ for(const k of Object.keys(s))if(!['head','idline','sections'].includes(k)&&k in p){if(typeof p[k]!==typeof s[k]||(typeof p[k]==='number'&&!Number.isFinite(p[k])))bad();s[k]=p[k]}
+ if(!PAPERS[s.paper]||!COLORS[s.color]||!LABELS[s.label]||!BACKS[s.back]||!PRESETS[s.preset]||!['tall','wide'].includes(s.turn)||!['12','24'].includes(s.clock)||!PER.includes(s.per)||![8,10,12].includes(s.hours)||!Number.isInteger(s.start)||s.start<0||s.start>23||s.title.length>60||s.footer.length>160||s.name.length>60)bad()
+ s.head=words(p.head,12,40);s.idline=words(p.idline,14,40)
+ if(!Array.isArray(p.sections)||p.sections.length>30)bad()
+ s.sections=p.sections.map(q=>{if(!q||typeof q.title!=='string'||q.title.length>50||!TYPES[q.type]||!SIZES[q.size]||typeof q.on!=='boolean')bad();return {title:q.title,type:q.type,items:words(q.items,24,40),size:q.size,on:q.on}})
+ return s
+}
+// Letters the printer's built-in font doesn't have
+const strange=()=>[...new Set([state.title,state.footer,...state.head,...state.idline,...state.sections.filter(s=>s.on).flatMap(s=>[s.title,...s.items])].join('').match(/[\s\S]/gu)||[])].filter(c=>c.codePointAt(0)<32||!codeOf(c))
+// When a sheet is too full, work out which single changes would make it fit
+function waysToFit(){
+ const s=state,fits=o=>!sheetFor({...s,...o},true).problem,out=[],on=s.sections.map((q,i)=>i).filter(i=>s.sections[i].on),less=a=>s.sections.map((x,k)=>a.includes(k)?{...x,on:false}:x)
+ if(s.preset.startsWith('medsurg')&&(s.per===5||s.per===6)&&s.preset!=='medsurg'+s.per)out.push(['Use the Med-Surg sheet made for '+s.per,"usePreset('medsurg"+s.per+"')"])
+ if(s.turn==='tall'&&fits({turn:'wide'}))out.push(['Turn the page sideways',"set('turn','wide')"])
+ if(s.label!=='s'&&fits({label:'s'}))out.push(['Use smaller printed words',"set('label','s')"])
+ for(const [i,q] of s.sections.entries())if(q.on&&out.length<5&&fits({sections:s.sections.map((x,k)=>k===i?{...x,on:false}:x)}))out.push(['Turn off '+esc(q.title||'one section'),'toggle('+i+',false)'])
+ if(!out.length)find:for(const a of [...on].reverse())for(const b of [...on].reverse())if(b<a&&fits({sections:less([a,b])})){out.push(['Turn off '+[b,a].map(i=>esc(s.sections[i].title||'one section')).join(' and '),`toggle(${a},false);toggle(${b},false)`]);break find}
+ const n=[...PER].reverse().find(n=>n<s.per&&fits({per:n}));if(n)out.push(['Put '+n+' on a side','set(\'per\','+n+')'])
+ return out
+}
+// ---------- screen
+const opt=(v,t,on)=>`<option value="${v}" ${on?'selected':''}>${t}</option>`
+function draw(){
+ const s=state;sheet=sheetFor(s);side=Math.min(side,Math.max(0,sheet.pages.length-1))
+ $('presets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button aria-pressed="${s.preset===k}" onclick="usePreset('${k}')">${v[0]}</button>`).join('')
+ $('per').innerHTML=PER.map(n=>opt(n,n===1?'1 patient':n+' patients',n===s.per)).join('');$('back').innerHTML=Object.entries(BACKS).map(([k,t])=>opt(k,t,k===s.back)).join('');$('paper').innerHTML=Object.entries(PAPERS).map(([k,v])=>opt(k,v[0],k===s.paper)).join('')
+ $('start').innerHTML=Array.from({length:24},(_,h)=>opt(h,rangeOf(h,1,s.clock)[0].replace('a',' am').replace('p',' pm'),h===s.start)).join('')
+ for(const k of ['turn','hours','clock','label'])$(k).value=s[k];for(const k of ['each','ink','ruled','numbers','punch'])$(k).checked=s[k]
+ setField('title',s.title);setField('head',s.head.join(', '));setField('idline',s.idline.join(', '));setField('footer',s.footer)
+ $('colors').innerHTML=Object.entries(COLORS).map(([k,v])=>`<button aria-pressed="${s.color===k}" aria-label="${v[0]}" title="${v[0]}" onclick="set('color','${k}')"><span style="background:${v[1]}"></span></button>`).join('')
+ $('sections').innerHTML=s.sections.map((q,i)=>`<div class="part ${q.on?'':'off'}"><label class="tick"><input type="checkbox" ${q.on?'checked':''} onchange="toggle(${i},this.checked)"><span>${esc(q.title||q.items.slice(0,3).join(', ')||TYPES[q.type])}</span></label><button class="quiet" aria-label="Move ${esc(q.title)} up" ${i?'':'disabled'} onclick="shift(${i},-1)">↑</button><button class="quiet" aria-label="Move ${esc(q.title)} down" ${i<s.sections.length-1?'':'disabled'} onclick="shift(${i},1)">↓</button><button class="quiet" onclick="edit(${i})">Edit</button></div>`).join('')
+ const odd=strange(),ways=sheet.problem?waysToFit():[],inches=sheet.rh/72
+ $('messages').innerHTML=sheet.problem?`<div class="note bad">There’s too much here to print at a size you can write in with ${s.per} ${s.per===1?'patient':'patients'} on a side. ${ways.length?'Any one of these would fix it:<br>'+ways.map(([a,b])=>`<button onclick="${b}">${a}</button>`).join(''):'Turn off a few sections, or put fewer patients on a side.'}</div>`
+  :odd.length?`<div class="note bad">These characters can’t be printed: ${odd.map(esc).join(' ')}. Take them out or use a plain letter.</div>`
+  :sheet.rh<14.5?`<div class="note">This fits, but the lines are close together (${inches.toFixed(2)} in). For more room, turn off a section or put fewer patients on a side.</div>`:''
+ const ok=!sheet.problem&&!odd.length
+ $('sides').innerHTML=sheet.pages.length>1?['Front','Back'].map((t,i)=>`<button role="tab" aria-selected="${side===i}" onclick="side=${i};draw()">${t}</button>`).join(''):''
+ $('paperView').innerHTML=sheet.pages.length?svgOf(sheet.pages[side]):''
+ $('fits').textContent=ok?`${s.per*(s.back==='same'?2:1)} ${s.per*(s.back==='same'?2:1)===1?'patient':'patients'} on each sheet. Writing lines are ${inches.toFixed(2)} in apart.`:''
+ $('exportBtn').disabled=!ok;$('kept').textContent=status()
+}
+// ---------- changes
+function set(k,v){state[k]=v;changed()}
+function usePreset(k){if(dirty&&!confirm('Start again from '+PRESETS[k][0]+'? This replaces the sections you have now.'))return;const {paper,start,hours,clock,color,each,ink,ruled,numbers,punch,label,title,head,footer}=state;state=fromPreset(k,{paper,start,hours,clock,color,each,ink,ruled,numbers,punch,label,title,head,footer});side=0;changed();dirty=false;keep(true);draw()}
+function toggle(i,on){state.sections[i].on=on;changed()}
+function shift(i,d){const a=state.sections,[q]=a.splice(i,1);a.splice(i+d,0,q);changed()}
+const NEEDS=['blanks','rows','checks','table','columns','hours','labs']
+const HINT={blanks:'Short words, each with a line after it, like Diet and Activity.',lines:'Lines to write on.',rows:'Words down the side, each with its own line, like Neuro and CV.',checks:'Words with a box to check, like Fall risk and NPO.',tasks:'Check boxes, each with a line to write on.',table:'Words down the side, with a column for each time you check.',columns:'Words across the top, with empty rows below, like Drug, Dose and Rate.',hours:'Words down the side, with a column for each hour of your shift.',labs:'The lab diagrams you draw by hand. Use BMP, CBC, Coags or Liver.'}
+function edit(i){
+ editing=i;const q=i<0?{title:'',type:'blanks',items:[],size:'m'}:state.sections[i]
+ $('editTitle').textContent=i<0?'Add a section':'Edit section';$('e-title').value=q.title;$('e-type').innerHTML=Object.entries(TYPES).map(([k,t])=>opt(k,t,k===q.type)).join('');$('e-items').value=q.items.join('\n');$('e-size').value=q.size;$('e-delete').hidden=i<0;typeChanged();$('editor').showModal()
+}
+function typeChanged(){const t=$('e-type').value;$('e-hint').textContent=HINT[t];$('e-itemsBox').hidden=!NEEDS.includes(t);$('e-sizeBox').hidden=['blanks','rows','checks','hours','labs'].includes(t)}
+const list=t=>t.split(/[\n,]+/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,40)).filter(Boolean).slice(0,24)
+function saveSection(){
+ const t=$('e-type').value,q={title:$('e-title').value.trim().slice(0,50),type:t,items:NEEDS.includes(t)?list($('e-items').value):[],size:$('e-size').value,on:editing<0||state.sections[editing].on}
+ if(NEEDS.includes(t)&&t!=='labs'&&!q.items.length){alert('Add at least one word, one on each line.');return}
+ if(editing<0)state.sections.push(q);else state.sections[editing]=q;$('editor').close();changed()
+}
+function deleteSection(){state.sections.splice(editing,1);$('editor').close();changed()}
+function fresh(){if(dirty&&!confirm('Start again? Save first if you want to keep this sheet.'))return;state=fromPreset('medsurg');side=0;changed();dirty=false;keep(true);draw()}
+function savePdf(){if(sheet.problem||strange().length)return;download(Kit.fileName(state.title||state.name||'Report')+'-report-sheet.pdf',pdfOf(sheet.pages,(state.title||state.name)+' report sheet'),'application/pdf');toast(sheet.pages.length>1?'Print at 100%, on both sides.':'Print at 100%, or actual size.')}
+function loaded(){side=0;draw()}
+let wait;const soon=()=>{clearTimeout(wait);wait=setTimeout(changed,300)}
+for(const k of ['paper','turn','back','clock','label'])$(k).onchange=e=>set(k,e.target.value)
+for(const k of ['per','start','hours'])$(k).onchange=e=>set(k,+e.target.value)
+for(const k of ['each','ink','ruled','numbers','punch'])$(k).onchange=e=>set(k,e.target.checked)
+$('title').oninput=e=>{state.title=e.target.value.slice(0,60);soon()};$('footer').oninput=e=>{state.footer=e.target.value.slice(0,160);soon()}
+$('head').oninput=e=>{state.head=list(e.target.value).slice(0,12);soon()};$('idline').oninput=e=>{state.idline=list(e.target.value).slice(0,14);soon()}
+window.onbeforeunload=e=>{if(dirty&&!kept){e.preventDefault();e.returnValue=true}}
+begin(()=>fromPreset('medsurg'));jumpButton('paperView','See the sheet')
+</script><script>// Added only to the hosted, installable versions. The offline downloads don't include it.
+;(()=>{
+const APP={"slug": "got-report", "title": "Got Report", "salt": "got-report:bf114482db098fac", "hash": "f6929e376a1c7ce8e22308b27d235bb93d3c2eb082b53c610cd8b6e3bb15f00d"},KEY=APP.slug+'.unlocked'
+// SHA-256 written out so the check also works where crypto.subtle isn't available.
+function sha256(text){
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]
+ const bytes=[...new TextEncoder().encode(text)],bits=bytes.length*8
+ bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0)
+ for(let i=7;i>=0;i--)bytes.push(i>3?0:(bits>>>(i*8))&255)
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
+ const r=(x,n)=>(x>>>n)|(x<<(32-n))
+ for(let o=0;o<bytes.length;o+=64){
+  const w=new Array(64)
+  for(let i=0;i<16;i++)w[i]=(bytes[o+i*4]<<24)|(bytes[o+i*4+1]<<16)|(bytes[o+i*4+2]<<8)|bytes[o+i*4+3]
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+  let [a,b,c,d,e,f,g,k]=h
+  for(let i=0;i<64;i++){const t1=(k+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;k=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+  h=h.map((v,i)=>(v+[a,b,c,d,e,f,g,k][i])|0)
+ }
+ return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')
+}
+const norm=code=>String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')
+const matches=code=>sha256(APP.salt+norm(code))===APP.hash
+const unlocked=()=>{try{return localStorage.getItem(KEY)===APP.hash}catch{return false}}
+const root=document.documentElement
+function gate(){
+ root.classList.add('pwa-locked')
+ const d=document.createElement('dialog');d.id='pwa-unlock'
+ d.innerHTML='<form novalidate><h2>'+APP.title+'</h2><p>Enter the unlock code from your Quick-Start guide. You only need to do this once on this device.</p><label for=pwa-code>Unlock code</label><input id=pwa-code autocomplete=off autocapitalize=characters spellcheck=false inputmode=text placeholder="ABCD-1234"><p class=pwa-err role=alert></p><button>Unlock</button><p class=pwa-small>The code is in the Quick-Start PDF that came with your Etsy download.</p></form>'
+ document.body.append(d)
+ // Phones let the back button or gesture close a dialog even when it's told not to,
+ // so whenever the screen closes without the right code it simply opens again.
+ let done=false
+ d.addEventListener('cancel',e=>e.preventDefault())
+ d.addEventListener('close',()=>{if(!done)setTimeout(()=>{if(!done&&!d.open)d.showModal()},0)})
+ const form=d.querySelector('form'),input=d.querySelector('input'),err=d.querySelector('.pwa-err')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!matches(input.value)){err.textContent='That code doesn’t match. Check it against your Quick-Start guide and try again.';return}
+  try{localStorage.setItem(KEY,APP.hash)}catch{}
+  done=true;d.close();d.remove();root.classList.remove('pwa-locked')
+ }
+ d.showModal();input.focus()
+ return d
+}
+if(!unlocked())gate()
+// Offline after the first visit, and ask the browser to keep this app's saved work.
+// When a newer version has been downloaded, reload once so it shows straight away.
+if(navigator.serviceWorker){
+ const updating=!!navigator.serviceWorker.controller
+ let reloaded=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating&&!reloaded){reloaded=true;location.reload()}})
+ navigator.serviceWorker.register('sw.js').catch(()=>{})
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})
+window.pwaUnlock={sha256,norm,matches,unlocked,gate}
+})()
+</script></body></html>

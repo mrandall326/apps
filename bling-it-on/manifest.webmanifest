@@ -1,12 +1,12 @@
 {
  "id": "./",
- "name": "CareCritter",
- "short_name": "CareCritter",
+ "name": "Bling It On",
+ "short_name": "Bling It On",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f5f7ff",
- "theme_color": "#293962",
+ "background_color": "#ffffff",
+ "theme_color": "#de2068",
  "icons": [
   {
    "src": "icon-192.png",

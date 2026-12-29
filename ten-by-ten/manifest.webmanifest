@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "BoothPebble",
- "short_name": "BoothPebble",
+ "name": "Ten by Ten",
+ "short_name": "Ten by Ten",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
